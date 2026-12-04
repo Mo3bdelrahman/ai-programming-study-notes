@@ -1,0 +1,315 @@
+<title>Cybersecurity Unit 2 Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;600&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+:root{--unit:#0b6e6e;--unitInk:light-dark(#0b6e6e,#5fd1c9)}
+</style>
+
+<header class="band hero">
+  <div class="in">
+    <div class="kicker">Programming &amp; AI · 2nd Year · Unit 2 · Book pages 33–54</div>
+    <h1>Cybersecurity</h1>
+    <p class="lead">How we keep data secret, keep attackers out of a network, and act calmly when something goes wrong.</p>
+    <nav class="route">
+      <a href="#l21"><small>Lesson 2-1</small><b>Cryptography &amp; Authentication</b><span>Hide the data, prove who you are.</span></a>
+      <a href="#l22"><small>Lesson 2-2</small><b>Network Security Design</b><span>Many layers, trust nobody.</span></a>
+      <a href="#l23"><small>Lesson 2-3</small><b>Incident Response &amp; Risk</b><span>6 steps in order; fix the biggest risk first.</span></a>
+    </nav>
+    <div class="legend">
+      <span><i style="background:#ffd23f"></i>VIP = must remember for the exam</span>
+      <span><i style="background:#43c27a"></i>Arabic note</span>
+      <span><i style="background:#7aa2ff"></i>Conclusion</span>
+      <span><i style="background:#ff9a63"></i>Memory trick</span>
+      <span><a href="#glossary" style="color:#fff">Jump to glossary →</a></span>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+
+<!-- ================= LESSON 2-1 ================= -->
+<article class="lesson" id="l21">
+  <div class="num">Lesson 2-1</div>
+  <h2>Cryptographic Technologies and Authentication</h2>
+  <div class="goal"><b>Big idea</b>Safe online life does not come from one tool. It comes from <b>cryptography</b> (hiding data) + <b>authentication</b> (checking who you are) working together.</div>
+
+  <section class="part">
+    <h3><em>1.</em> How HTTPS works</h3>
+    <p>When you see the small <b>padlock</b> in the browser, the site uses HTTPS.</p>
+    <div class="box vip"><span class="flag">VIP</span><b>HTTPS</b> = HTTP + <b>TLS encryption</b>. It gives three protections:
+      <ul><li><b>Encryption</b> → stops <b>eavesdropping</b> (nobody can read your data).</li>
+      <li><b>Tamper detection</b> → stops <b>tampering</b> (nobody can change your data secretly).</li>
+      <li><b>Partner verification</b> → stops <b>impersonation</b> (the site is the real site).</li></ul>
+      The steps to start a secure connection are called the <b>TLS handshake</b>.</div>
+
+    <p>HTTPS uses <b>two kinds</b> of cryptography. Think of them as two kinds of locks:</p>
+    <figure>
+      <svg viewBox="0 0 760 300" role="img" aria-label="Common key versus public key">
+        <rect x="6" y="6" width="360" height="288" rx="16" fill="var(--card)" stroke="var(--line)"/>
+        <rect x="394" y="6" width="360" height="288" rx="16" fill="var(--card)" stroke="var(--line)"/>
+        <text x="186" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">Common key (symmetric)</text>
+        <text x="574" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">Public key (asymmetric)</text>
+        <!-- common key: one key, two people -->
+        <g fill="var(--sumb)">
+          <circle cx="90" cy="130" r="24"/><rect x="66" y="158" width="48" height="50" rx="14"/>
+          <circle cx="282" cy="130" r="24"/><rect x="258" y="158" width="48" height="50" rx="14"/>
+        </g>
+        <g stroke="#e0a200" stroke-width="7" fill="none" stroke-linecap="round">
+          <circle cx="160" cy="180" r="11"/><path d="M171 180h36m-10 0v12m-12-12v9"/>
+        </g>
+        <path d="M130 120 Q186 80 242 120" stroke="var(--soft)" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+        <text x="186" y="94" text-anchor="middle" font-size="15" fill="var(--soft)">same key on both sides</text>
+        <text x="186" y="248" text-anchor="middle" font-size="16" fill="var(--ink)">One key locks AND unlocks</text>
+        <text x="186" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="var(--arb)">FAST → used for the data</text>
+        <!-- public key: open padlock + private key -->
+        <g transform="translate(470 100)">
+          <path d="M14 40 V22 a22 22 0 0 1 44 0 V12" stroke="var(--ink)" stroke-width="7" fill="none"/>
+          <rect x="0" y="40" width="72" height="56" rx="10" fill="#2f5fd0"/>
+          <circle cx="36" cy="64" r="7" fill="#fff"/><rect x="33" y="66" width="6" height="16" fill="#fff"/>
+        </g>
+        <text x="506" y="222" text-anchor="middle" font-size="14" fill="var(--soft)">public key = open padlock</text>
+        <text x="506" y="240" text-anchor="middle" font-size="14" fill="var(--soft)">(anyone can lock)</text>
+        <g stroke="#d62828" stroke-width="7" fill="none" stroke-linecap="round">
+          <circle cx="640" cy="140" r="11"/><path d="M651 140h36m-10 0v12m-12-12v9"/>
+        </g>
+        <text x="664" y="180" text-anchor="middle" font-size="14" fill="var(--soft)">private key</text>
+        <text x="664" y="198" text-anchor="middle" font-size="14" fill="var(--soft)">(only owner opens)</text>
+        <text x="574" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="var(--sumb)">SAFE → used to share the key</text>
+      </svg>
+      <figcaption>Drawn for these notes: the two types of cryptography as two types of locks.</figcaption>
+    </figure>
+
+    <p>The TLS handshake happens in <b>3 stages</b>:</p>
+    <div class="scroll"><table>
+      <tr><th>Stage</th><th>What happens (simple)</th><th>Method</th></tr>
+      <tr><td>① Connection</td><td>Server sends its <b>digital certificate</b> + <b>public key</b>. Browser checks the certificate with a <b>Certificate Authority (CA)</b>.</td><td>Public-key</td></tr>
+      <tr><td>② Key exchange</td><td>Browser makes a <b>common key</b>, locks it with the server's public key, sends it. Server opens it with its <b>private key</b>.</td><td>Public-key</td></tr>
+      <tr><td>③ Data communication</td><td>All data is encrypted with the shared <b>common key</b>.</td><td>Common-key</td></tr>
+    </table></div>
+    <figure><img src="{{x-005}}" alt="HTTPS communication flow: connection, key exchange, data transfer"><figcaption>From the textbook: HTTPS Communication Flow (p. 35).</figcaption></figure>
+
+    <div class="box vip"><span class="flag">VIP</span><b>Why use both?</b> Public-key = <b>share the key safely</b> (but slow). Common-key = <b>move lots of data quickly</b>. Together → <b>security + speed</b>. <br><i>(This is a 6-mark exam question!)</i></div>
+    <p>Small note: in a <b>digital signature</b>, the direction is reversed: the <b>private key signs</b>, the <b>public key verifies</b>. Newer TLS versions share the key using <b>Diffie-Hellman</b> key agreement.</p>
+
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      HTTPS بيستخدم نوعين من التشفير. <b>التشفير بالمفتاح العام</b> (Public-key) زي قفل مفتوح أي حد يقدر يقفله، لكن صاحب <b>المفتاح الخاص</b> بس هو اللي يفتحه، وده بيُستخدم عشان <b>نبعت المفتاح المشترك بأمان</b>. بعد كده بنستخدم <b>التشفير بالمفتاح المشترك</b> (Common-key) وهو مفتاح واحد بيقفل ويفتح، وده <b>سريع</b> فبيُستخدم لنقل البيانات الكتير. النتيجة: أمان + سرعة.</div>
+
+    <div class="box sum"><span class="lab">Conclusion</span><ul>
+      <li>HTTPS = HTTP + TLS.</li><li>Public key shares the key safely.</li><li>Common key sends the data fast.</li><li>The certificate proves the site is real.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>2.</em> Authentication in real services</h3>
+    <p>Authentication means <b>checking who you are</b>. There are three types of "proof" (factors):</p>
+    <figure>
+      <svg viewBox="0 0 760 210" role="img" aria-label="Three authentication factors">
+        <g font-size="17" text-anchor="middle">
+          <circle cx="130" cy="90" r="74" fill="#2f5fd0"/><text x="130" y="82" fill="#fff" font-weight="700" font-size="20">Knowledge</text><text x="130" y="106" fill="#fff">something you KNOW</text>
+          <circle cx="380" cy="90" r="74" fill="#e0662a"/><text x="380" y="82" fill="#fff" font-weight="700" font-size="20">Possession</text><text x="380" y="106" fill="#fff">something you HAVE</text>
+          <circle cx="630" cy="90" r="74" fill="#1f8f4e"/><text x="630" y="82" fill="#fff" font-weight="700" font-size="20">Biometric</text><text x="630" y="106" fill="#fff">something you ARE</text>
+          <text x="130" y="196" fill="var(--ink)">password, PIN</text>
+          <text x="380" y="196" fill="var(--ink)">phone, OTP, smart card</text>
+          <text x="630" y="196" fill="var(--ink)">fingerprint, face</text>
+        </g>
+      </svg>
+      <figcaption>Drawn for these notes: the three factors of authentication.</figcaption>
+    </figure>
+    <div class="box vip"><span class="flag">VIP</span><b>Multi-factor authentication (MFA)</b> = combining <b>two or more DIFFERENT factors</b> out of the three (knowledge, possession, biometric).
+      <br>Why? If one factor is broken (password leaked), the other factor (your phone) still blocks the attacker.</div>
+    <div class="box tip"><span class="lab">Trap in exams</span>Two passwords = <b>NOT</b> MFA (both are "knowledge"). Password + secret question = <b>NOT</b> MFA either (both knowledge).</div>
+    <div class="scroll"><table>
+      <tr><th>Service</th><th>Factors used</th></tr>
+      <tr><td>Online banking</td><td>Password (knowledge) + one-time password (possession)</td></tr>
+      <tr><td>SNS login</td><td>Password (knowledge) + SMS code (possession)</td></tr>
+      <tr><td>Company laptop</td><td>Smart card (possession) + fingerprint (biometric)</td></tr>
+      <tr><td>Online shopping</td><td>Password (knowledge) + 3-D Secure one-time code (possession)</td></tr>
+    </table></div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul>
+      <li>3 factors: know, have, are.</li><li>MFA = 2+ different factors.</li><li>One leaked factor is not enough to break in.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>3.</em> Combining security technologies</h3>
+    <p>No single technology protects everything. Each one stops a different threat:</p>
+    <div class="box vip"><span class="flag">VIP</span>
+      <div class="scroll"><table>
+        <tr><th>Technology</th><th>What it does</th><th>Stops</th></tr>
+        <tr><td><b>Encryption</b></td><td>Others can't read the content</td><td>Eavesdropping</td></tr>
+        <tr><td><b>Digital signature</b></td><td>Detects changes + proves the sender; the sender can't deny sending (<b>non-repudiation</b>)</td><td>Tampering, impersonation</td></tr>
+        <tr><td><b>Digital certificate</b></td><td>Proves the site/partner is genuine</td><td>Fake websites</td></tr>
+        <tr><td><b>Multi-factor auth.</b></td><td>Blocks wrong people from logging in</td><td>Unauthorized login</td></tr>
+      </table></div></div>
+    <p><b>Example: buying online</b></p>
+    <ol><li>Open the site → HTTPS starts → <b>encryption</b> hides your data.</li>
+      <li>Browser checks the <b>digital certificate</b> → it is the real shop.</li>
+      <li>You log in with password + SMS → <b>MFA</b>.</li>
+      <li>Order details can carry a <b>digital signature</b> → any change is detected.</li></ol>
+    <div class="box tip"><span class="lab">Memory trick</span>"<b>E</b>very <b>S</b>hop <b>C</b>hecks <b>M</b>e": <b>E</b>ncryption (hide), <b>S</b>ignature (no change), <b>C</b>ertificate (real site), <b>M</b>FA (real user).</div>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      <b>التوقيع الرقمي</b> بيكشف لو البيانات اتغيّرت، وبيثبت مين اللي بعتها، وكمان بيمنع المُرسِل إنه ينكر إنه بعتها (ده اسمه <b>عدم الإنكار Non-repudiation</b>). أما <b>الشهادة الرقمية</b> فهي زي "بطاقة الهوية" للموقع، بتثبت إنه الموقع الحقيقي مش موقع مزيف.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul>
+      <li>Encryption hides.</li><li>Signature detects changes.</li><li>Certificate proves identity of the site.</li><li>MFA blocks fake logins.</li><li>Layer them all to stop many threats at once.</li></ul></div>
+  </section>
+
+  <details><summary>Quick self-check (from the book's worked example)</summary>
+    <ol><li>HTTPS uses only public-key cryptography for all data. → <b>False</b> (too slow; data uses common key).</li>
+    <li>"Setting two passwords" is MFA. → <b>False</b> (same factor).</li>
+    <li>Verify the partner is authentic → <b>Digital certificate</b>. Detect altered data → <b>Digital signature</b>. Hide content → <b>Encryption</b>.</li></ol></details>
+  <p class="more">See it on the web: <a href="https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/">Cloudflare: What happens in a TLS handshake?</a> · <a href="https://www.cloudflare.com/learning/ssl/how-does-public-key-encryption-work/">How public-key encryption works</a> · <a href="https://www.cloudflare.com/learning/access-management/what-is-multi-factor-authentication/">What is MFA?</a></p>
+</article>
+
+<!-- ================= LESSON 2-2 ================= -->
+<article class="lesson" id="l22">
+  <div class="num">Lesson 2-2</div>
+  <h2>Network Security Design</h2>
+  <div class="goal"><b>Big idea</b>One lock on the door is not enough. Use <b>many layers</b>, and <b>check every access</b>, so one break-in does not expose everything.</div>
+
+  <section class="part">
+    <h3><em>1.</em> Firewall</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Firewall</b> = a system at the <b>entry/exit point</b> of a network that <b>allows or denies</b> traffic based on <b>rules set in advance</b>.</div>
+    <p>Think of it as a <b>security guard at the gate</b> with a list of rules.</p>
+    <p>Example rule: allow visitors to reach the <b>web server</b>, but deny direct outside access to the <b>database server</b>.</p>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Firewall = gate guard.</li><li>It follows preset rules: allow or block.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>2.</em> VPN (Virtual Private Network)</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>VPN</b> = an <b>encrypted tunnel</b> over the Internet that lets you connect <b>safely from a remote place</b>.</div>
+    <ul><li><b>Remote work:</b> connect to the company network from home.</li>
+      <li><b>Connecting branches:</b> link offices in different cities safely.</li>
+      <li>Data is encrypted, so it is safer even on <b>public Wi-Fi</b>.</li></ul>
+    <div class="box tip"><span class="lab">Trap in exams</span>A VPN does <b>NOT</b> delete viruses. It only protects the communication path.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>VPN = private tunnel through the public Internet.</li><li>Used for remote work and branches.</li><li>Reduces eavesdropping on public Wi-Fi.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>3.</em> DMZ (Demilitarized Zone)</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>DMZ</b> = a separate zone for servers that the public must reach (<b>web server, mail server</b>), kept <b>apart from the internal network</b>.
+    <br>Why? If a public server is attacked, the <b>internal network stays safe</b>.</div>
+    <figure><img src="{{x-013}}" alt="DMZ network configuration: internet, firewall, DMZ with web and mail servers, firewall, internal network"><figcaption>From the textbook: DMZ Network Configuration (p. 43). Two firewalls, the DMZ in the middle.</figcaption></figure>
+    <p>Think of a house: guests sit in the <b>reception room</b> (DMZ), not in your <b>bedroom</b> (internal network).</p>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      الـ <b>DMZ</b> (المنطقة منزوعة السلاح) هي منطقة معزولة بنحط فيها السيرفرات اللي لازم الناس من بره توصلها زي سيرفر الموقع والإيميل. لو الهاكر هاجم السيرفر ده، مش هيقدر يوصل بسهولة للشبكة الداخلية اللي فيها البيانات السرية. زي "أوضة الضيوف" في البيت.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Public servers go in the DMZ.</li><li>The DMZ is separated from the inside.</li><li>An attack on it does not reach internal data.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>4.</em> Defense in depth</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Defense in depth</b> = <b>layering</b> many security measures so that if one fails, the <b>next one</b> still protects the system.</div>
+    <figure>
+      <svg viewBox="0 0 760 330" role="img" aria-label="Four layers of defense in depth around the data">
+        <g text-anchor="middle">
+          <circle cx="200" cy="165" r="155" fill="#0b6e6e" opacity=".25"/>
+          <circle cx="200" cy="165" r="118" fill="#0b6e6e" opacity=".45"/>
+          <circle cx="200" cy="165" r="82" fill="#0b6e6e" opacity=".7"/>
+          <circle cx="200" cy="165" r="46" fill="#0b6e6e"/>
+          <text x="200" y="171" fill="#fff" font-weight="700" font-size="17">DATA</text>
+          <text x="200" y="27" fill="var(--ink)" font-size="14" font-weight="700">1 Firewall</text>
+          <text x="200" y="64" fill="var(--ink)" font-size="14" font-weight="700">2 VPN</text>
+          <text x="200" y="100" fill="#fff" font-size="14" font-weight="700">3 DMZ</text>
+          <text x="200" y="138" fill="#fff" font-size="13" font-weight="700">4 Endpoint</text>
+        </g>
+        <g font-size="16" fill="var(--ink)">
+          <text x="400" y="60"><tspan font-weight="700">Layer 1 · Network entry</tspan><tspan x="400" dy="22">Firewall blocks bad traffic</tspan></text>
+          <text x="400" y="130"><tspan font-weight="700">Layer 2 · Communication path</tspan><tspan x="400" dy="22">VPN encrypts the connection</tspan></text>
+          <text x="400" y="200"><tspan font-weight="700">Layer 3 · Server placement</tspan><tspan x="400" dy="22">DMZ separates public servers</tspan></text>
+          <text x="400" y="270"><tspan font-weight="700">Layer 4 · Endpoints</tspan><tspan x="400" dy="22">Antivirus + OS updates</tspan></text>
+        </g>
+      </svg>
+      <figcaption>Drawn for these notes: like the layers of an onion, the attacker must break every layer to reach the data.</figcaption>
+    </figure>
+    <div class="box tip"><span class="lab">Memory trick</span><b>F-V-D-E</b> from outside to inside: "<b>F</b>our <b>V</b>ery <b>D</b>eep <b>E</b>dges" = Firewall, VPN, DMZ, Endpoint.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Never trust one barrier only.</li><li>4 layers: entry, path, placement, endpoints.</li><li>One layer falls, the next one holds.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>5.</em> Zero trust</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Zero trust</b> = trust <b>no</b> communication, <b>even from inside</b> the organization. <b>Always verify</b> identity and permission, every time.</div>
+    <p><b>Old way (perimeter):</b> "Inside is safe, outside is dangerous." Check only at the border.</p>
+    <p><b>Why it changed:</b> <b>cloud services</b> and <b>remote work</b> made the line between inside and outside <b>blurred</b>. So protecting only the perimeter is not enough.</p>
+    <figure><img src="{{x-014}}" alt="Traditional security vs zero trust"><figcaption>From the textbook: Traditional vs. Zero Trust (p. 44).</figcaption></figure>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      زمان كانت الفكرة إن "اللي جوه الشركة آمن واللي بره خطر"، فكنا بنحرس الحدود بس (<b>Perimeter</b>). دلوقتي مع <b>الشغل من البيت</b> و<b>الخدمات السحابية</b>، مبقاش فيه حد واضح بين جوه وبره. عشان كده مبدأ <b>انعدام الثقة (Zero Trust)</b> بيقول: "متثقش في أي حد، حتى لو من جوه، واتحقق من كل دخول كل مرة".</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Zero trust = never trust, always verify.</li><li>Inside users are checked too.</li><li>Needed because cloud + remote work blurred the perimeter.</li></ul></div>
+  </section>
+
+  <details><summary>Quick self-check</summary>
+    <ol><li>A DMZ exposes all servers to the outside. → <b>False</b> (only public-facing servers, kept separate).</li>
+    <li>Encrypted private line over the Internet → <b>VPN</b>. Area for public servers → <b>DMZ</b>. Allows/denies by rules → <b>Firewall</b>.</li>
+    <li>Which layer is antivirus? → <b>Endpoints</b>.</li></ol></details>
+  <p class="more">See it on the web: <a href="https://www.cloudflare.com/learning/security/what-is-a-firewall/">What is a firewall?</a> · <a href="https://www.cloudflare.com/learning/access-management/what-is-a-vpn/">What is a VPN?</a> · <a href="https://www.techtarget.com/searchsecurity/definition/DMZ">What is a DMZ?</a> · <a href="https://www.cloudflare.com/learning/security/what-is-zero-trust/">What is Zero Trust?</a></p>
+</article>
+
+<!-- ================= LESSON 2-3 ================= -->
+<article class="lesson" id="l23">
+  <div class="num">Lesson 2-3</div>
+  <h2>Incident Response and Risk Management</h2>
+  <div class="goal"><b>Big idea</b>When an attack happens, follow <b>6 steps in order</b>. Before it happens, decide which risks to fix first using <b>impact × likelihood</b>.</div>
+
+  <section class="part">
+    <h3><em>1.</em> What is a security incident?</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Security incident</b> = a situation where <b>actual damage</b> happens because of an information-security problem.</div>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Meaning</th></tr>
+      <tr><td>Information leak</td><td>Personal or secret data goes outside</td></tr>
+      <tr><td>Data tampering</td><td>Data is changed without permission</td></tr>
+      <tr><td>Service outage</td><td>A service stops working (e.g. server attacked)</td></tr>
+    </table></div>
+    <div class="box tip"><span class="lab">Trap in exams</span>A normal software update to add features is <b>NOT</b> an incident (no damage). Ransomware encrypting files <b>IS</b> an incident.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Incident = real damage happened.</li><li>3 types: leak, tampering, outage.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>2.</em> The 6 stages of incident response</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Order matters!</b>
+      <ol><li><b>Preparation</b>: set rules, plans and a team <i>before</i> anything happens.</li>
+      <li><b>Detection</b>: discover and confirm the incident.</li>
+      <li><b>Containment</b>: stop the damage spreading (e.g. unplug the infected PC from the network).</li>
+      <li><b>Eradication</b>: remove the cause (e.g. delete the malware).</li>
+      <li><b>Recovery</b>: return systems to normal (e.g. restore from a clean backup).</li>
+      <li><b>Prevention of recurrence</b>: study the cause so it never happens again.</li></ol></div>
+    <figure><img src="{{x-021}}" alt="Incident response six phases"><figcaption>From the textbook: Incident Response, 6 Phases (p. 50).</figcaption></figure>
+    <div class="box tip"><span class="lab">Memory trick</span>"<b>P</b>lease <b>D</b>on't <b>C</b>ry, <b>E</b>verything <b>R</b>ecovers <b>P</b>roperly" = Preparation, Detection, Containment, Eradication, Recovery, Prevention.</div>
+    <p><b>Why the order?</b> If you <b>recover before you eradicate</b>, the malware is still there, and the same attack happens again. And you <b>contain before you eradicate</b> so the damage stops spreading while you work.</p>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      الفرق المهم: <b>الاحتواء (Containment)</b> = نحدّ من انتشار الضرر، زي ما نفصل الجهاز المصاب عن الشبكة. <b>الاستئصال (Eradication)</b> = نشيل سبب المشكلة نفسه، زي حذف الفيروس. <b>الاستعادة (Recovery)</b> = نرجّع النظام يشتغل طبيعي. لازم الترتيب ده، لأن لو رجّعنا النظام قبل ما نشيل الفيروس، المشكلة هترجع تاني.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>6 stages, always in order.</li><li>Contain first, then remove the cause.</li><li>Recover only after the cause is gone.</li><li>Finish by preventing a repeat.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>3.</em> Risk assessment</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Risk</b> = the possibility that a security problem happens in the future, and its impact.
+      <p style="font:700 22px Outfit,sans-serif;margin:10px 0">Risk size = Impact × Likelihood</p>
+      <ul><li><b>Impact</b>: how much damage if it happens.</li><li><b>Likelihood</b>: how probable it is to happen.</li></ul>
+      Fix risks with <b>high impact AND high likelihood first</b>.</div>
+    <figure><img src="{{x-022}}" alt="Risk evaluation matrix: impact versus likelihood"><figcaption>From the textbook: Risk Evaluation Matrix (p. 50). Top-right corner = critical.</figcaption></figure>
+    <p><b>Worked example</b> (book exercise): score each risk.</p>
+    <div class="scroll"><table>
+      <tr><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Score</th><th>Priority</th></tr>
+      <tr><td>a</td><td>3</td><td>3</td><td><b>9</b></td><td>1st</td></tr>
+      <tr><td>c</td><td>3</td><td>2</td><td><b>6</b></td><td>2nd</td></tr>
+      <tr><td>b</td><td>1</td><td>3</td><td><b>3</b></td><td>3rd</td></tr>
+      <tr><td>d</td><td>1</td><td>1</td><td><b>1</b></td><td>4th</td></tr>
+    </table></div>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      <b>حجم الخطر = التأثير × الاحتمالية</b>. التأثير يعني الضرر هيبقى قد إيه لو حصل، والاحتمالية يعني فرصة إنه يحصل. مش هنقدر نحل كل المخاطر مرة واحدة، فبنبدأ بالأخطر: اللي تأثيره كبير واحتماله عالي.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Risk = impact × likelihood.</li><li>Both factors count, not one only.</li><li>Biggest score is fixed first.</li></ul></div>
+  </section>
+
+  <p class="more">See it on the web: <a href="https://www.rapid7.com/blog/post/2017/01/11/introduction-to-incident-response-life-cycle-of-nist-sp-800-61/">Rapid7: Incident response life cycle (NIST)</a> · <a href="https://www.sentinelone.com/cybersecurity-101/services/incident-response-steps-phases">SentinelOne: incident response steps</a></p>
+</article>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="lesson gloss" id="glossary">
+  <h2>Unit 2 words and their meaning</h2>
+  <p>Key terms in English, a simple meaning, and the Arabic word.</p>
+  <div class="scroll"><table>
+    <tr><th>Term</th><th>Simple meaning</th><th style="text-align:right">بالعربي</th></tr>
+    {{GLOSS}}
+  </table></div>
+</section>
+
+<footer class="part">Study notes made from <i>Programming and Artificial Intelligence, 2nd Year, Part One</i> (Ministry of Education and Technical Education, Egypt), Unit 2. Grey diagrams are from the textbook; colour drawings were made for these notes.</footer>
+</main>

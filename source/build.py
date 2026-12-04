@@ -1,0 +1,97 @@
+import json, html, os
+D = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.dirname(D)  # repo root
+css = open(os.path.join(D, 'style.css'), encoding='utf-8').read()
+imgs = json.load(open(os.path.join(D, 'imgs.json')))
+
+G2 = [
+ ("Cybersecurity", "Protecting computers, networks and data from attacks", "الأمن السيبراني"),
+ ("Cryptography / Encryption", "Scrambling data so only the right person can read it", "التشفير"),
+ ("Decryption", "Turning scrambled data back to readable form", "فك التشفير"),
+ ("HTTPS", "HTTP + TLS encryption; the padlock in the browser", "بروتوكول نقل النص التشعبي الآمن"),
+ ("TLS handshake", "The first steps that set up a secure connection", "مصافحة TLS (خطوات بدء الاتصال الآمن)"),
+ ("Common-key (symmetric) cryptography", "One shared key locks and unlocks; fast", "التشفير بالمفتاح المشترك (المتماثل)"),
+ ("Public-key (asymmetric) cryptography", "Public key locks, private key unlocks; safe for sharing keys", "التشفير بالمفتاح العام (غير المتماثل)"),
+ ("Private key", "Secret key only the owner has", "المفتاح الخاص"),
+ ("Digital certificate", "Electronic ID that proves a site is genuine", "الشهادة الرقمية"),
+ ("Certificate Authority (CA)", "Trusted organization that issues certificates", "جهة إصدار الشهادات"),
+ ("Digital signature", "Detects changes and proves who sent the data", "التوقيع الرقمي"),
+ ("Non-repudiation", "The sender cannot deny sending the data", "عدم الإنكار"),
+ ("Authentication", "Checking who the user really is", "المصادقة / التحقق من الهوية"),
+ ("Multi-factor authentication (MFA)", "Using 2+ different factors to log in", "المصادقة متعددة العوامل"),
+ ("Knowledge / Possession / Biometric", "Something you know / have / are", "المعرفة / الحيازة / القياسات الحيوية"),
+ ("One-time password (OTP)", "A code that works only once", "كلمة مرور لمرة واحدة"),
+ ("Eavesdropping", "Secretly listening to or reading communication", "التنصّت"),
+ ("Tampering", "Changing data without permission", "التلاعب بالبيانات"),
+ ("Impersonation", "Pretending to be someone else", "انتحال الشخصية"),
+ ("Firewall", "Gate that allows or blocks traffic by rules", "جدار الحماية"),
+ ("VPN", "Encrypted tunnel over the Internet", "الشبكة الافتراضية الخاصة"),
+ ("DMZ", "Separate zone for public-facing servers", "المنطقة منزوعة السلاح"),
+ ("Perimeter", "The old inside/outside border of a network", "المحيط / حدود الشبكة"),
+ ("Defense in depth", "Many layers of protection", "الدفاع متعدد الطبقات (الدفاع في العمق)"),
+ ("Zero trust", "Trust nobody, verify every access", "انعدام الثقة"),
+ ("Endpoint", "A user device: PC, phone, laptop", "الجهاز الطرفي"),
+ ("Malware / Ransomware", "Harmful software / software that locks files for money", "البرمجيات الخبيثة / برامج الفدية"),
+ ("Security incident", "A security problem that causes real damage", "الحادث الأمني"),
+ ("Containment", "Stopping the damage from spreading", "الاحتواء"),
+ ("Eradication", "Removing the cause of the incident", "الاستئصال / إزالة السبب"),
+ ("Recovery", "Returning systems to normal", "الاستعادة / التعافي"),
+ ("Prevention of recurrence", "Making sure it does not happen again", "منع التكرار"),
+ ("Risk", "Chance of a future problem and its damage", "الخطر / المخاطرة"),
+ ("Impact", "How much damage if it happens", "التأثير"),
+ ("Likelihood", "How probable it is to happen", "الاحتمالية / الأرجحية"),
+]
+G3 = [
+ ("Web application", "An app you use in a browser, nothing to install", "تطبيق الويب"),
+ ("Web browser", "Program to open websites (Chrome, Edge)", "متصفح الويب"),
+ ("Frontend", "The part of the app the user sees", "الواجهة الأمامية"),
+ ("Backend", "Hidden server-side processing", "الواجهة الخلفية"),
+ ("Database", "System that stores and manages data", "قاعدة البيانات"),
+ ("Three-tier architecture", "Frontend + backend + database working together", "البنية ثلاثية الطبقات"),
+ ("Query", "A request to the database for data", "استعلام"),
+ ("Client", "The side that asks for data (browser, app)", "العميل"),
+ ("Server", "The side that processes requests and answers", "الخادم"),
+ ("Protocol", "Shared rules for communication", "البروتوكول"),
+ ("HTTP", "Rules for exchanging web data", "بروتوكول نقل النص التشعبي"),
+ ("HTTPS", "HTTP with TLS encryption", "بروتوكول نقل النص التشعبي الآمن"),
+ ("Request / Response", "The question sent / the answer returned", "الطلب / الاستجابة"),
+ ("HTTP method", "Says what you want: GET or POST", "طريقة HTTP"),
+ ("GET", "Retrieve data from the server", "جلب البيانات"),
+ ("POST", "Send data to the server", "إرسال البيانات"),
+ ("Status code", "Number showing the result: 200, 404, 500", "رمز الحالة"),
+ ("API", "A way for different software to exchange data", "واجهة برمجة التطبيقات"),
+ ("JSON", "Easy-to-read data format", "صيغة JSON لتبادل البيانات"),
+ ("URL", "The address of a web page", "عنوان الموقع / الرابط"),
+ ("HTML", "Language for the page structure", "لغة ترميز النص التشعبي (الهيكل)"),
+ ("CSS", "Language for the page appearance", "أوراق الأنماط المتتالية (الشكل)"),
+ ("JavaScript", "Language for the page behavior", "جافاسكريبت (السلوك والتفاعل)"),
+ ("Tag / Element", "A label in HTML like &lt;nav&gt;", "الوسم / العنصر"),
+ ("Semantic HTML", "Tags whose names show their meaning", "HTML الدلالي"),
+ ("Accessibility", "Usable by people with disabilities", "إمكانية الوصول"),
+ ("Screen reader", "Software that reads the screen aloud", "قارئ الشاشة"),
+ ("SEO", "Helping search engines find and rank a page", "تحسين محركات البحث"),
+ ("Responsive design", "Layout adapts to the screen size", "التصميم المتجاوب"),
+ ("Mobile-first", "Design for phones first", "التصميم للهاتف أولاً"),
+ ("Framework", "Ready-made parts to build apps faster", "إطار العمل"),
+ ("Interactivity", "The page reacts to what you do", "التفاعلية"),
+]
+
+def rows(g):
+    return '\n'.join(f'<tr><td><b>{t}</b></td><td>{m}</td><td class="arc" dir="rtl" lang="ar">{a}</td></tr>' for t, m, a in g)
+
+for src, g, out in [('u2.body.html', G2, 'unit2-cybersecurity-notes.html'), ('u3.body.html', G3, 'unit3-web-applications-notes.html')]:
+    s = open(os.path.join(D, src), encoding='utf-8').read()
+    s = s.replace('{{CSS}}', css).replace('{{GLOSS}}', rows(g))
+    for k, v in imgs.items():
+        s = s.replace('{{' + k + '}}', v)
+    head, body = s.split('<header', 1)
+    s = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+         + head.strip() + '\n</head>\n<body>\n<header' + body + '\n</body>\n</html>\n')
+    assert '{{' not in s, [x for x in s.split('{{')[1:]][:1]
+    open(os.path.join(OUT, out), 'w', encoding='utf-8').write(s)
+    print(out, len(s) // 1024, 'KB')
+
+idx = open(os.path.join(D, 'index.body.html'), encoding='utf-8').read().replace('{{CSS}}', css)
+open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(idx)
+print('index.html')

@@ -1,0 +1,312 @@
+<title>Web Applications Unit 3 Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;600&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+:root{--unit:#2443a8;--unitInk:light-dark(#2443a8,#8fa8ff)}
+</style>
+
+<header class="band hero">
+  <div class="in">
+    <div class="kicker">Programming &amp; AI · 2nd Year · Unit 3 · Book pages 55–74</div>
+    <h1>Web Applications</h1>
+    <p class="lead">What is behind every website you use: the three tiers, how browser and server talk, and the three languages of a web page.</p>
+    <nav class="route">
+      <a href="#l31"><small>Lesson 3-1</small><b>Structure of Web Apps</b><span>Frontend shows, backend thinks, database remembers.</span></a>
+      <a href="#l32"><small>Lesson 3-2</small><b>Communication Methods</b><span>Client asks, server answers.</span></a>
+      <a href="#l33"><small>Lesson 3-3</small><b>Frontend Technology</b><span>HTML builds, CSS paints, JavaScript moves.</span></a>
+    </nav>
+    <div class="legend">
+      <span><i style="background:#ffd23f"></i>VIP = must remember for the exam</span>
+      <span><i style="background:#43c27a"></i>Arabic note</span>
+      <span><i style="background:#7aa2ff"></i>Conclusion</span>
+      <span><i style="background:#ff9a63"></i>Memory trick</span>
+      <span><a href="#glossary" style="color:#fff">Jump to glossary →</a></span>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+
+<!-- ================= LESSON 3-1 ================= -->
+<article class="lesson" id="l31">
+  <div class="num">Lesson 3-1</div>
+  <h2>The Overall Structure of Web Applications</h2>
+  <div class="goal"><b>Big idea</b>Every web app (YouTube, Amazon, Gmail) is made of <b>three tiers</b> that work together to turn your click into a result.</div>
+
+  <section class="part">
+    <h3><em>1.</em> What is a web application?</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Web application</b> = an application you use <b>through a web browser</b>. You do <b>not</b> need to install special software.
+      <br>Examples: YouTube, Amazon, Gmail, Google Maps.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Browser only, nothing to install.</li><li>Most online services are web apps.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>2.</em> The three tiers</h3>
+    <p>Think of a <b>restaurant</b>:</p>
+    <figure>
+      <svg viewBox="0 0 760 250" role="img" aria-label="Restaurant analogy for three tiers">
+        <g text-anchor="middle">
+          <rect x="8" y="20" width="230" height="210" rx="16" fill="#2443a8"/>
+          <rect x="265" y="20" width="230" height="210" rx="16" fill="#e0662a"/>
+          <rect x="522" y="20" width="230" height="210" rx="16" fill="#1f8f4e"/>
+          <text x="123" y="62" fill="#fff" font-size="24" font-weight="700">Frontend</text>
+          <text x="380" y="62" fill="#fff" font-size="24" font-weight="700">Backend</text>
+          <text x="637" y="62" fill="#fff" font-size="24" font-weight="700">Database</text>
+          <text x="123" y="96" fill="#fff" font-size="17">= the waiter &amp; menu</text>
+          <text x="380" y="96" fill="#fff" font-size="17">= the kitchen</text>
+          <text x="637" y="96" fill="#fff" font-size="17">= the store room</text>
+          <text x="123" y="150" fill="#fff" font-size="16">You SEE it</text>
+          <text x="123" y="174" fill="#fff" font-size="16">runs in the browser</text>
+          <text x="123" y="198" fill="#fff" font-size="16">takes your input</text>
+          <text x="380" y="150" fill="#fff" font-size="16">HIDDEN on the server</text>
+          <text x="380" y="174" fill="#fff" font-size="16">processes data</text>
+          <text x="380" y="198" fill="#fff" font-size="16">makes decisions</text>
+          <text x="637" y="150" fill="#fff" font-size="16">STORES the data</text>
+          <text x="637" y="174" fill="#fff" font-size="16">organizes it</text>
+          <text x="637" y="198" fill="#fff" font-size="16">gives it when needed</text>
+        </g>
+        <path d="M240 125h20" stroke="var(--ink)" stroke-width="4" marker-end="url(#ah)"/><path d="M497 125h20" stroke="var(--ink)" stroke-width="4" marker-end="url(#ah)"/>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+      </svg>
+      <figcaption>Drawn for these notes: the three tiers as a restaurant.</figcaption>
+    </figure>
+    <div class="box vip"><span class="flag">VIP</span>
+      <div class="scroll"><table>
+        <tr><th>Tier</th><th>Role</th><th>Examples</th></tr>
+        <tr><td><b>Frontend</b></td><td>The screen users see. Runs in the <b>browser</b>, accepts input.</td><td>Search screen, product list, forms</td></tr>
+        <tr><td><b>Backend</b></td><td>Hidden <b>server-side</b> processing. Processes data, makes decisions.</td><td>Searching products, login check</td></tr>
+        <tr><td><b>Database</b></td><td><b>Organizes, stores, manages</b> data. Gets and saves records.</td><td>Products, users, order history</td></tr>
+      </table></div></div>
+    <figure><img src="{{x-028}}" alt="Three-tier web application architecture"><figcaption>From the textbook: Three-Tier Web Application Architecture (p. 56).</figcaption></figure>
+    <div class="box tip"><span class="lab">Trap in exams</span>The <b>backend does NOT run in the browser</b>; it runs on the server. A web app does <b>not</b> work with the frontend alone.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Frontend = shows and collects.</li><li>Backend = decides and processes.</li><li>Database = stores and retrieves.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>3.</em> How the three tiers cooperate</h3>
+    <p>Example: searching for a product on a shopping site.</p>
+    <ol><li>Frontend <b>receives</b> your search words.</li>
+      <li>Frontend <b>sends</b> them to the backend.</li>
+      <li>Backend <b>searches</b> the database.</li>
+      <li>Database <b>returns</b> the matching products.</li>
+      <li>Backend <b>organizes</b> the results and sends them back.</li>
+      <li>Frontend <b>displays</b> them on your screen.</li></ol>
+    <figure><img src="{{x-030}}" alt="How the three layers work together, six steps"><figcaption>From the textbook: How the Three Layers Work Together (p. 57). The request goes down, the reply comes back up.</figcaption></figure>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      لما تدوّر على منتج: <b>الواجهة الأمامية (Frontend)</b> تاخد الكلمة منك وتبعتها لـ<b>الواجهة الخلفية (Backend)</b>، والخلفية تدوّر في <b>قاعدة البيانات (Database)</b>، وقاعدة البيانات ترجّع المنتجات للخلفية، والخلفية ترتّبها وترجّعها للأمامية اللي تعرضها لك. الطلب بينزل لتحت، والرد بيطلع لفوق.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>6 steps: receive, send, search, return, organize, display.</li><li>The request goes down the tiers; the answer comes back up.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>4.</em> Familiar web apps use the same 3 tiers</h3>
+    <div class="scroll"><table>
+      <tr><th>Service</th><th>Frontend</th><th>Backend</th><th>Database</th></tr>
+      <tr><td>Video site</td><td>Play &amp; search videos</td><td>Recommend videos, count views</td><td>Videos, users, history</td></tr>
+      <tr><td>SNS</td><td>Timeline, post screen</td><td>Choose who sees a post, push notifications</td><td>Posts, follows, messages</td></tr>
+      <tr><td>E-commerce</td><td>Product list, cart</td><td>Check stock, take payment</td><td>Products, orders, customers</td></tr>
+    </table></div>
+    <div class="box tip"><span class="lab">Memory trick</span>Ask yourself: Does the user <b>see</b> it? → Frontend. Does it <b>decide/calculate</b>? → Backend. Is it <b>saved</b>? → Database.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Every service has the same 3 tiers.</li><li>Only the job inside each tier changes.</li></ul></div>
+  </section>
+  <p class="more">See it on the web: <a href="https://www.ibm.com/think/topics/three-tier-architecture">IBM: What is three-tier architecture?</a></p>
+</article>
+
+<!-- ================= LESSON 3-2 ================= -->
+<article class="lesson" id="l32">
+  <div class="num">Lesson 3-2</div>
+  <h2>Web Application Communication Methods</h2>
+  <div class="goal"><b>Big idea</b>Your device does not hold the website. It <b>asks</b> a server (request), and the server <b>answers</b> (response), using shared rules called <b>protocols</b>.</div>
+
+  <section class="part">
+    <h3><em>1.</em> Client and server</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Client</b> = the side that <b>requests</b> data or processing (web browser, smartphone app).
+      <br><b>Server</b> = the side that <b>receives</b> the request, <b>processes</b> it and <b>returns</b> a response.</div>
+    <figure><img src="{{x-035}}" alt="Client-server communication: request and response"><figcaption>From the textbook: Client-Server Communication (p. 63).</figcaption></figure>
+    <p>Like a <b>customer</b> (client) ordering from a <b>shop</b> (server): you ask, they give.</p>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Client asks.</li><li>Server answers.</li><li>Many clients can talk to one server.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>2.</em> HTTP and HTTPS</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>HTTP</b> (HyperText Transfer Protocol) = the rules for exchanging data between clients and servers.
+      <br><b>HTTPS</b> (HTTP Secure) = HTTP + <b>TLS encryption</b>, so others cannot easily read the data.
+      <br>URL starts with <code>https://</code> → it uses HTTPS.</div>
+    <p>A <b>login page must use HTTPS</b>, or your password travels as plain text that anyone in the middle can read. (You studied HTTPS in detail in Unit 2.)</p>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>HTTP = the language of the web.</li><li>HTTPS = the same language, but secret.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>3.</em> HTTP requests and responses</h3>
+    <p>Every <b>request</b> carries a <b>method</b> (what you want). Every <b>response</b> carries a <b>status code</b> (what happened).</p>
+    <figure>
+      <svg viewBox="0 0 760 260" role="img" aria-label="HTTP request with method and response with status code">
+        <defs><marker id="a2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+        <rect x="8" y="50" width="160" height="160" rx="16" fill="#2443a8"/>
+        <text x="88" y="125" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">Client</text>
+        <text x="88" y="152" text-anchor="middle" fill="#fff" font-size="15">browser / app</text>
+        <rect x="592" y="50" width="160" height="160" rx="16" fill="#1f8f4e"/>
+        <text x="672" y="125" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">Server</text>
+        <text x="672" y="152" text-anchor="middle" fill="#fff" font-size="15">web / app server</text>
+        <path d="M178 90H580" stroke="var(--ink)" stroke-width="4" marker-end="url(#a2)"/>
+        <path d="M582 175H180" stroke="var(--ink)" stroke-width="4" marker-end="url(#a2)"/>
+        <text x="380" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">REQUEST + method</text>
+        <text x="380" y="72" text-anchor="middle" font-size="16" fill="var(--ink)">GET = give me   ·   POST = take this</text>
+        <text x="380" y="208" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">RESPONSE + status code</text>
+        <text x="380" y="236" text-anchor="middle" font-size="16" fill="var(--ink)">200 OK · 404 not found · 500 server error</text>
+      </svg>
+      <figcaption>Drawn for these notes: the method goes with the request; the status code comes back with the response.</figcaption>
+    </figure>
+    <div class="box vip"><span class="flag">VIP</span>
+      <div class="scroll"><table>
+        <tr><th>Method</th><th>Role</th><th>Examples</th></tr>
+        <tr><td><b>GET</b></td><td><b>Retrieve</b> data from the server</td><td>Show a web page, show search results</td></tr>
+        <tr><td><b>POST</b></td><td><b>Send</b> data to the server</td><td>Send login info, submit a form</td></tr>
+      </table>
+      <table>
+        <tr><th>Status code</th><th>Meaning</th></tr>
+        <tr><td><b>200</b></td><td>Success</td></tr>
+        <tr><td><b>404</b></td><td>Page not found (the URL does not exist)</td></tr>
+        <tr><td><b>500</b></td><td>Server error (problem on the server side)</td></tr>
+      </table></div></div>
+    <div class="box tip"><span class="lab">Memory trick</span><b>GET</b> = you <b>get</b> something back. <b>POST</b> = you <b>post</b> a letter (send). <br><b>2</b>00 = <b>good</b>. <b>4</b>04 = "<b>4</b>got where it is" (not found, your side). <b>5</b>00 = the <b>server</b> broke.</div>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      كل <b>طلب (Request)</b> فيه <b>طريقة (Method)</b>: <b>GET</b> يعني "هات لي بيانات" زي فتح صفحة، و<b>POST</b> يعني "خد مني بيانات" زي إرسال الباسورد أو فورم. وكل <b>رد (Response)</b> فيه <b>رمز حالة (Status code)</b>: 200 تمام، 404 الصفحة مش موجودة، 500 فيه مشكلة في السيرفر.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Method tells the server what you want.</li><li>GET reads, POST sends.</li><li>Status code tells you the result: 200, 404, 500.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>4.</em> API and JSON</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>API</b> (Application Programming Interface) = a system for <b>exchanging data between different pieces of software</b>.
+      <br>The frontend often talks to the backend <b>through an API</b>.
+      <br><b>JSON</b> (JavaScript Object Notation) = a data format <b>easy for humans to read</b> and <b>easy for computers to process</b>.</div>
+    <p>An API is like a <b>restaurant menu</b>: you don't go into the kitchen; you order from a fixed list, and you get a fixed type of answer.</p>
+    <p>A weather API might answer with this JSON:</p>
+    <pre>{
+  "city": "Cairo",
+  "temperature": 24,
+  "sky": "sunny"
+}</pre>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>API = a contract for software to swap data.</li><li>JSON = the common, readable data format.</li></ul></div>
+  </section>
+
+  <details><summary>Quick self-check</summary>
+    <ol><li>GET is for sending data to the server. → <b>False</b> (GET retrieves, POST sends).</li>
+    <li>"500 = the request was processed successfully" → <b>Wrong</b> (500 = server error).</li>
+    <li>Login form → <b>POST</b> over <b>HTTPS</b>. Showing search results → <b>GET</b>.</li></ol></details>
+  <p class="more">See it on the web: <a href="https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works">MDN: How the web works</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview">MDN: Overview of HTTP</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status">MDN: HTTP status codes</a></p>
+</article>
+
+<!-- ================= LESSON 3-3 ================= -->
+<article class="lesson" id="l33">
+  <div class="num">Lesson 3-3</div>
+  <h2>Fundamentals of Frontend Technology</h2>
+  <div class="goal"><b>Big idea</b>A web page = <b>HTML</b> (structure) + <b>CSS</b> (look) + <b>JavaScript</b> (behavior). A modern frontend also uses <b>semantic HTML</b>, <b>responsive design</b> and <b>frameworks</b>.</div>
+
+  <section class="part">
+    <h3><em>1.</em> HTML, CSS and JavaScript</h3>
+    <figure>
+      <svg viewBox="0 0 760 270" role="img" aria-label="Building analogy for HTML, CSS and JavaScript">
+        <g text-anchor="middle">
+          <!-- HTML frame -->
+          <g stroke="#e0662a" stroke-width="6" fill="none"><path d="M40 120L125 55L210 120V230H40Z"/><path d="M40 175H210M125 120V230"/></g>
+          <text x="125" y="258" fill="var(--ink)" font-size="18" font-weight="700">HTML = the frame</text>
+          <!-- CSS painted -->
+          <path d="M290 120L375 55L460 120V230H290Z" fill="#2443a8"/><path d="M280 122L375 46L470 122" stroke="#d62828" stroke-width="12" fill="none"/>
+          <rect x="310" y="140" width="40" height="34" fill="#ffd23f"/><rect x="400" y="140" width="40" height="34" fill="#ffd23f"/><rect x="355" y="180" width="40" height="50" fill="#fff"/>
+          <text x="375" y="258" fill="var(--ink)" font-size="18" font-weight="700">CSS = paint &amp; decor</text>
+          <!-- JS electricity -->
+          <path d="M540 120L625 55L710 120V230H540Z" fill="#2443a8"/><path d="M530 122L625 46L720 122" stroke="#d62828" stroke-width="12" fill="none"/>
+          <rect x="560" y="140" width="40" height="34" fill="#fff6a8"/><rect x="650" y="140" width="40" height="34" fill="#fff6a8"/><rect x="605" y="180" width="40" height="50" fill="#fff"/>
+          <path d="M628 20l-16 30h14l-10 26 28-36h-15l10-20z" fill="#ffd23f" stroke="var(--ink)" stroke-width="2"/>
+          <text x="625" y="258" fill="var(--ink)" font-size="18" font-weight="700">JS = electricity</text>
+        </g>
+      </svg>
+      <figcaption>Drawn for these notes: the book's building analogy. Frame → paint → lights and water that work.</figcaption>
+    </figure>
+    <div class="box vip"><span class="flag">VIP</span>
+      <div class="scroll"><table>
+        <tr><th>Technology</th><th>Role</th><th>Like a building's…</th></tr>
+        <tr><td><b>HTML</b></td><td><b>Structure</b> (skeleton): headings, paragraphs, images, links</td><td>Frame</td></tr>
+        <tr><td><b>CSS</b></td><td><b>Appearance</b>: colors, layout, size, fonts</td><td>Interior &amp; exterior</td></tr>
+        <tr><td><b>JavaScript</b></td><td><b>Behavior</b>: responds to buttons, updates part of the screen, checks forms</td><td>Electrical &amp; plumbing</td></tr>
+      </table></div>
+      Each has its own job, and a page uses <b>all three together</b>.</div>
+    <figure><img src="{{x-042}}" alt="Roles of HTML, CSS and JavaScript: structure, style, behavior"><figcaption>From the textbook: the same page with HTML only, + CSS, + JavaScript (p. 69).</figcaption></figure>
+    <div class="box tip"><span class="lab">Memory trick</span>"<b>HTML builds, CSS paints, JS moves.</b>" Validating a form = JS. Changing text color = CSS. Placing images and links = HTML.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>HTML = what is on the page.</li><li>CSS = how it looks.</li><li>JavaScript = what it does when you act.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>2.</em> Semantic HTML</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Semantic HTML</b> = using tags whose <b>names show their meaning</b>.
+      <br>Example: <code>&lt;header&gt;</code> top, <code>&lt;nav&gt;</code> navigation, <code>&lt;main&gt;</code> body, <code>&lt;footer&gt;</code> bottom.
+      <p><b>Two benefits:</b></p>
+      <ol><li><b>Accessibility</b>: screen readers understand the page → helps people with visual impairments.</li>
+      <li><b>SEO</b> (Search Engine Optimization): search engines understand the page → better place in search results.</li></ol></div>
+    <pre>&lt;header&gt;My School Club&lt;/header&gt;
+&lt;nav&gt;Home · Events · Contact&lt;/nav&gt;
+&lt;main&gt;Our next event is on Friday.&lt;/main&gt;
+&lt;footer&gt;© 2026 Club&lt;/footer&gt;</pre>
+    <div class="box tip"><span class="lab">Trap in exams</span>Semantic HTML does <b>NOT</b> automatically make a page faster.</div>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      <b>HTML الدلالي (Semantic)</b> يعني نستخدم وسوم (tags) اسمها بيوضح معناها، زي header للجزء اللي فوق و footer للي تحت. فايدته: <b>إمكانية الوصول (Accessibility)</b> عشان برامج قراءة الشاشة للمكفوفين تفهم الصفحة، و<b>تحسين محركات البحث (SEO)</b> عشان جوجل يفهم الصفحة ويظهرها أحسن في النتائج.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Meaningful tag names.</li><li>Better accessibility.</li><li>Better SEO.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>3.</em> Responsive design</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Responsive design</b> = the layout <b>adjusts automatically</b> to the screen size (PC, tablet, smartphone). <b>One page</b> works well on <b>every device</b>.
+      <br><b>Mobile-first</b> = design for the small phone screen <b>first</b>, because most people visit from phones.</div>
+    <figure>
+      <svg viewBox="0 0 760 220" role="img" aria-label="One page reflowing on PC, tablet and phone">
+        <g fill="none" stroke="var(--ink)" stroke-width="4">
+          <rect x="20" y="20" width="330" height="170" rx="10"/><rect x="420" y="30" width="180" height="170" rx="12"/><rect x="650" y="40" width="90" height="160" rx="14"/>
+        </g>
+        <g fill="#2443a8">
+          <rect x="35" y="35" width="300" height="22" rx="4"/><rect x="35" y="66" width="92" height="108" rx="4"/><rect x="139" y="66" width="92" height="108" rx="4"/><rect x="243" y="66" width="92" height="108" rx="4"/>
+          <rect x="433" y="44" width="154" height="18" rx="4"/><rect x="433" y="70" width="73" height="56" rx="4"/><rect x="514" y="70" width="73" height="56" rx="4"/><rect x="433" y="134" width="73" height="56" rx="4"/>
+          <rect x="660" y="54" width="70" height="14" rx="3"/><rect x="660" y="76" width="70" height="34" rx="3"/><rect x="660" y="116" width="70" height="34" rx="3"/><rect x="660" y="156" width="70" height="34" rx="3"/>
+        </g>
+        <g text-anchor="middle" font-size="15" fill="var(--ink)"><text x="185" y="214">PC: 3 columns</text><text x="510" y="216">Tablet: 2 columns</text><text x="695" y="216">Phone: 1</text></g>
+      </svg>
+      <figcaption>Drawn for these notes: the same page, the same content, a different layout for each screen.</figcaption>
+    </figure>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>One page fits all screens.</li><li>Needed because people use many devices.</li><li>Mobile-first = phone design first.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>4.</em> Frameworks</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Framework</b> = a structure that gives you <b>ready-made functions and parts</b>, so you build web apps <b>more efficiently</b>, without writing everything from scratch.</div>
+    <p>Like building with <b>LEGO pieces</b> instead of carving every brick yourself.</p>
+    <div class="scroll"><table>
+      <tr><th>Framework</th><th>Remember it as</th></tr>
+      <tr><td><b>React</b></td><td>Made by <b>Meta</b> (Facebook). Updates only part of the screen. Good for <b>big</b> apps.</td></tr>
+      <tr><td><b>Vue</b></td><td><b>Simple</b>. Build step by step from small features.</td></tr>
+      <tr><td><b>Next.js</b></td><td>React + extra tools to show pages <b>faster</b>.</td></tr>
+    </table></div>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      <b>إطار العمل (Framework)</b> هو مجموعة جاهزة من الأدوات والمكوّنات بتوفّر على المبرمج إنه يكتب كل حاجة من الصفر، زي قطع الليجو. أشهرهم: <b>React</b> من شركة ميتا للتطبيقات الكبيرة، و<b>Vue</b> البسيط، و<b>Next.js</b> المبني على React وبيخلي الصفحات تظهر أسرع.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Framework = ready-made parts.</li><li>Faster, easier development.</li><li>React, Vue, Next.js are the big three in the book.</li></ul></div>
+  </section>
+
+  <details><summary>Quick self-check</summary>
+    <ol><li>CSS adds behavior to a page. → <b>False</b> (CSS = appearance; JS = behavior).</li>
+    <li>Why do we need responsive design? → Because sites are opened on <b>PCs, tablets and phones</b>.</li>
+    <li>Validate a form → <b>JavaScript</b>. Page background color → <b>CSS</b>. Headings and paragraphs → <b>HTML</b>.</li></ol></details>
+  <p class="more">See it on the web: <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript">MDN: What is JavaScript? (HTML, CSS, JS layers)</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design">MDN: Responsive design</a> · <a href="https://developer.mozilla.org/en-US/docs/Glossary/Semantics">MDN: Semantics</a></p>
+</article>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="lesson gloss" id="glossary">
+  <h2>Unit 3 words and their meaning</h2>
+  <p>Key terms in English, a simple meaning, and the Arabic word.</p>
+  <div class="scroll"><table>
+    <tr><th>Term</th><th>Simple meaning</th><th style="text-align:right">بالعربي</th></tr>
+    {{GLOSS}}
+  </table></div>
+</section>
+
+<footer class="part">Study notes made from <i>Programming and Artificial Intelligence, 2nd Year, Part One</i> (Ministry of Education and Technical Education, Egypt), Unit 3. Grey diagrams are from the textbook; colour drawings were made for these notes.</footer>
+</main>
