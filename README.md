@@ -6,10 +6,15 @@ Simple study notes made from the *Programming and Artificial Intelligence* textb
 
 | Page | Unit |
 |---|---|
-| [unit2-cybersecurity-notes.html](unit2-cybersecurity-notes.html) | Unit 2: Cybersecurity (lessons 2-1 to 2-3) |
-| [unit3-web-applications-notes.html](unit3-web-applications-notes.html) | Unit 3: Web Applications (lessons 3-1 to 3-3) |
+| [index.html](index.html) | Home page |
+| [unit2-cybersecurity-notes.html](unit2-cybersecurity-notes.html) | Unit 2: Cybersecurity notes (lessons 2-1 to 2-3) |
+| [unit2-qa.html](unit2-qa.html) | Unit 2: 58 questions & answers, English + Arabic |
+| [unit3-web-applications-notes.html](unit3-web-applications-notes.html) | Unit 3: Web Applications notes (lessons 3-1 to 3-3) |
+| [unit3-qa.html](unit3-qa.html) | Unit 3: 44 questions & answers, English + Arabic |
 
-Each page has: short simple sentences, **VIP** flags on exam points, diagrams, a conclusion after every part, Arabic notes for hard ideas, memory tricks, self-check questions, and an English–Arabic glossary at the end.
+The Q&A pages cover every point of each unit plus the book's exercises. Each question is shown in English and Arabic; tap to reveal the answer. Buttons switch language (both / English / Arabic), show only VIP questions, or open/hide all answers.
+
+Each notes page has: short simple sentences, **VIP** flags on exam points, diagrams, a conclusion after every part, Arabic notes for hard ideas, memory tricks, self-check questions, and an English–Arabic glossary at the end.
 
 ## Editing
 
@@ -21,6 +26,7 @@ python3 source/build.py
 
 - `source/style.css`: shared look
 - `source/u2.body.html`, `source/u3.body.html`, `source/index.body.html`: page content
+- `source/qa_u2.py`, `source/qa_u3.py`: Q&A content (English + Arabic); `source/qa_render.py` builds the Q&A pages
 - `source/build.py`: glossaries + build step
 - `source/imgs.json`: embedded diagrams
 

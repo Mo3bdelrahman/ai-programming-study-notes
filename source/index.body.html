@@ -9,28 +9,59 @@
 <style>
 {{CSS}}
 :root{--unit:#14202b;--unitInk:light-dark(#14202b,#e8eef3)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;max-width:1100px;margin:0 auto}
-.card{display:block;border-radius:18px;padding:26px 24px;color:#fff;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;max-width:1100px;margin:0 auto}
+.card{border-radius:18px;padding:26px 24px;color:#fff;display:flex;flex-direction:column}
 .card small{font-size:15px;opacity:.85}
-.card b{display:block;font:700 32px/1.1 Outfit,sans-serif;margin:6px 0 12px}
-.card ul{margin:0;padding-left:1.2em;font-size:16px}
-.card:hover{filter:brightness(1.08)}
+.card h2{font:700 34px/1.1 Outfit,sans-serif;margin:6px 0 4px;color:#fff}
+.card .arn{font:700 19px Cairo,Tahoma,sans-serif;opacity:.9;margin:0 0 12px}
+.card ul{margin:0 0 20px;padding-left:1.2em;font-size:16px}
+.card .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:auto}
+.card .btns a{display:block;background:#fff;color:#14202b;text-decoration:none;border-radius:12px;padding:12px 14px;font:600 16px Inter,sans-serif}
+.card .btns a span{display:block;font:400 14px Cairo,Inter,sans-serif;color:#4a5a68}
+.card .btns a:hover{filter:brightness(.94)}
+.how{max-width:1100px;margin:28px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.how div{background:var(--card);border-radius:14px;padding:16px 18px;font-size:16px}
+.how b{display:block;font:600 18px Outfit,sans-serif;margin-bottom:4px}
+.how .ar2{font-family:Cairo,Tahoma,sans-serif;direction:rtl;text-align:right;color:var(--soft);margin-top:6px}
 </style>
 </head>
 <body>
+{{NAV}}
 <header class="band hero">
   <div class="in">
     <div class="kicker">Egyptian Baccalaureate · 2nd Year · Part One</div>
     <h1>Programming &amp; AI study notes</h1>
-    <p class="lead">Simple notes to help you remember: VIP flags for exam points, diagrams, a conclusion after every part, Arabic notes for hard ideas, and an Arabic glossary at the end of each unit.</p>
+    <p class="lead">Short, simple notes for each unit, plus a question-and-answer page in English and Arabic to test yourself before the exam.</p>
+    <p class="lead" dir="rtl" lang="ar" style="font-family:Cairo,Tahoma,sans-serif;text-align:right;max-width:none;margin-top:-10px">ملخصات بسيطة لكل وحدة، وصفحة أسئلة وأجوبة بالإنجليزي والعربي عشان تراجع قبل الامتحان.</p>
   </div>
 </header>
 <main class="band" style="max-width:none">
   <div class="cards">
-    <a class="card" style="background:#0b6e6e" href="unit2-cybersecurity-notes.html"><small>Unit 2 · pages 33–54</small><b>Cybersecurity</b>
-      <ul><li>2-1 Cryptography &amp; Authentication</li><li>2-2 Network Security Design</li><li>2-3 Incident Response &amp; Risk</li></ul></a>
-    <a class="card" style="background:#2443a8" href="unit3-web-applications-notes.html"><small>Unit 3 · pages 55–74</small><b>Web Applications</b>
-      <ul><li>3-1 Structure of Web Apps</li><li>3-2 Communication Methods</li><li>3-3 Frontend Technology</li></ul></a>
+    <section class="card" style="background:#0b6e6e">
+      <small>Unit 2 · pages 33–54</small>
+      <h2>Cybersecurity</h2>
+      <p class="arn" dir="rtl" lang="ar">الأمن السيبراني</p>
+      <ul><li>2-1 Cryptography &amp; Authentication</li><li>2-2 Network Security Design</li><li>2-3 Incident Response &amp; Risk</li></ul>
+      <div class="btns">
+        <a href="unit2-cybersecurity-notes.html">Study notes<span>الملخص</span></a>
+        <a href="unit2-qa.html">Questions &amp; Answers<span>أسئلة وأجوبة</span></a>
+      </div>
+    </section>
+    <section class="card" style="background:#2443a8">
+      <small>Unit 3 · pages 55–74</small>
+      <h2>Web Applications</h2>
+      <p class="arn" dir="rtl" lang="ar">تطبيقات الويب</p>
+      <ul><li>3-1 Structure of Web Apps</li><li>3-2 Communication Methods</li><li>3-3 Frontend Technology</li></ul>
+      <div class="btns">
+        <a href="unit3-web-applications-notes.html">Study notes<span>الملخص</span></a>
+        <a href="unit3-qa.html">Questions &amp; Answers<span>أسئلة وأجوبة</span></a>
+      </div>
+    </section>
+  </div>
+  <div class="how">
+    <div><b>1 · Read the notes</b>Simple sentences, diagrams, a conclusion after every part.<p class="ar2">اقرا الملخص: جمل بسيطة ورسومات وخلاصة بعد كل جزء.</p></div>
+    <div><b>2 · Focus on VIP</b>Red VIP flags mark what comes up in the exam.<p class="ar2">ركّز على علامة VIP: دي أهم نقاط الامتحان.</p></div>
+    <div><b>3 · Test yourself</b>Answer each question in your head, then tap to check.<p class="ar2">اختبر نفسك: جاوب في دماغك وبعدين دوس تشوف الإجابة.</p></div>
   </div>
 </main>
 </body>

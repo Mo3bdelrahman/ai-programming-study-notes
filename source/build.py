@@ -2,6 +2,16 @@ import json, html, os
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(D)  # repo root
 css = open(os.path.join(D, 'style.css'), encoding='utf-8').read()
+import sys
+sys.path.insert(0, D)
+PAGES = [('index.html', 'Home'), ('unit2-cybersecurity-notes.html', 'Unit 2 notes'), ('unit2-qa.html', 'Unit 2 Q&amp;A'),
+         ('unit3-web-applications-notes.html', 'Unit 3 notes'), ('unit3-qa.html', 'Unit 3 Q&amp;A')]
+
+def nav(current):
+    on = ' class="on"'
+    links = ''.join('<a href="%s"%s>%s</a>' % (h, on if h == current else '', t) for h, t in PAGES[1:])
+    return f'<nav class="topnav"><a class="home" href="index.html">Programming &amp; AI notes</a>{links}</nav>'
+
 imgs = json.load(open(os.path.join(D, 'imgs.json')))
 
 G2 = [
@@ -85,13 +95,17 @@ for src, g, out in [('u2.body.html', G2, 'unit2-cybersecurity-notes.html'), ('u3
     for k, v in imgs.items():
         s = s.replace('{{' + k + '}}', v)
     head, body = s.split('<header', 1)
+    page = out
     s = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
          '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-         + head.strip() + '\n</head>\n<body>\n<header' + body + '\n</body>\n</html>\n')
+         + head.strip() + '\n</head>\n<body>\n' + nav(page) + '\n<header' + body + '\n</body>\n</html>\n')
     assert '{{' not in s, [x for x in s.split('{{')[1:]][:1]
     open(os.path.join(OUT, out), 'w', encoding='utf-8').write(s)
     print(out, len(s) // 1024, 'KB')
 
-idx = open(os.path.join(D, 'index.body.html'), encoding='utf-8').read().replace('{{CSS}}', css)
+from qa_render import build_qa
+build_qa(D, OUT, css, nav)
+
+idx = open(os.path.join(D, 'index.body.html'), encoding='utf-8').read().replace('{{CSS}}', css).replace('{{NAV}}', nav('index.html'))
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(idx)
 print('index.html')

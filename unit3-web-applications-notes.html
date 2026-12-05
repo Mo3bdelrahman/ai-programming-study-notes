@@ -81,11 +81,47 @@ svg text{font-family:Inter,sans-serif}
 @media print{.hero{background:#fff;color:#000}.route a{color:#000;border-color:#999}details{display:block}}
 figure:has(>svg){overflow-x:auto}
 @media(max-width:600px){figure>svg{min-width:540px}}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#0d1720;color:#fff;font:600 15px Inter,sans-serif;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.topnav a{color:#fff;text-decoration:none;opacity:.8}
+.topnav a:hover,.topnav a.on{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.topnav .home{opacity:1;font-family:Outfit,sans-serif;font-size:17px;margin-right:auto}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.bar button{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--unit);color:#fff;border-color:var(--unit)}
+.bar .sp{flex:1}
+.bar .count{font-size:14px;color:var(--soft)}
+.lessonqa{margin-top:30px}
+.lessonqa>h2{font-size:clamp(26px,4vw,36px);color:var(--unitInk);border-top:6px solid var(--unit);padding-top:20px}
+.lessonqa>.arh{font:700 20px/1.6 Cairo,Tahoma,sans-serif;color:var(--soft);margin:4px 0 0;text-align:right}
+.secqa{margin-top:24px}
+.secqa h3{font-size:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.secqa h3 span{font:700 18px Cairo,Tahoma,sans-serif;color:var(--soft)}
+.qa{border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden;background:var(--bg)}
+.qa.isvip{border-color:var(--vipb);box-shadow:inset 5px 0 0 var(--vipb)}
+.qa .qn{font:700 13px Outfit,sans-serif;color:var(--soft);padding:10px 16px 0}
+.qa details{border:0;border-radius:0;margin:0;padding:8px 16px 12px}
+.qa details+details{border-top:1px dashed var(--line)}
+.qa summary{font-weight:600;font-size:17px;list-style:none;cursor:pointer}
+.qa summary::-webkit-details-marker{display:none}
+.qa details.en summary::before{content:"Q  ";color:var(--unitInk);font-family:Outfit,sans-serif}
+.qa details.ar summary::before{content:"س  ";color:var(--arb)}
+.qa .a{margin-top:8px;padding:10px 14px;border-radius:10px;background:var(--sum)}
+.qa details.en .a::before{content:"A";display:block;font:700 13px Outfit,sans-serif;color:var(--sumb)}
+.qa details.ar{font-family:Cairo,"Noto Naskh Arabic",Tahoma,sans-serif;font-size:18px;line-height:1.8}
+.qa details.ar summary{font-size:18px}
+.qa details.ar .a{background:var(--ar)}
+.qa details.ar .a::before{content:"ج";display:block;font-weight:700;font-size:14px;color:var(--arb)}
+.qa .a ul,.qa .a ol{margin:.2em 0}
+body.only-en .qa details.ar,body.only-en .arh,body.only-en .secqa h3 span{display:none}
+body.only-ar .qa details.en{display:none}
+body.only-ar .qa details+details{border-top:0}
+@media(max-width:600px){.bar{flex-wrap:nowrap;overflow-x:auto;gap:6px}.bar .sp{display:none}.bar button{flex:none;padding:6px 12px;font-size:14px;min-height:36px}}
 
 :root{--unit:#2443a8;--unitInk:light-dark(#2443a8,#8fa8ff)}
 </style>
 </head>
 <body>
+<nav class="topnav"><a class="home" href="index.html">Programming &amp; AI notes</a><a href="unit2-cybersecurity-notes.html">Unit 2 notes</a><a href="unit2-qa.html">Unit 2 Q&amp;A</a><a href="unit3-web-applications-notes.html" class="on">Unit 3 notes</a><a href="unit3-qa.html">Unit 3 Q&amp;A</a></nav>
 <header class="band hero">
   <div class="in">
     <div class="kicker">Programming &amp; AI · 2nd Year · Unit 3 · Book pages 55–74</div>
