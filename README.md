@@ -7,6 +7,8 @@ Simple study notes made from the *Programming and Artificial Intelligence* textb
 | Page | Unit |
 |---|---|
 | [index.html](index.html) | Home page |
+| [unit1-it-and-society-notes.html](unit1-it-and-society-notes.html) | Unit 1: Information Technology and Society notes (lessons 1-1 to 1-4) |
+| [unit1-qa.html](unit1-qa.html) | Unit 1: 66 questions & answers, English + Arabic |
 | [unit2-cybersecurity-notes.html](unit2-cybersecurity-notes.html) | Unit 2: Cybersecurity notes (lessons 2-1 to 2-3) |
 | [unit2-qa.html](unit2-qa.html) | Unit 2: 58 questions & answers, English + Arabic |
 | [unit3-web-applications-notes.html](unit3-web-applications-notes.html) | Unit 3: Web Applications notes (lessons 3-1 to 3-3) |
@@ -27,8 +29,8 @@ python3 source/build.py
 ```
 
 - `source/style.css`: shared look
-- `source/u2.body.html`, `source/u3.body.html`, `source/u4.body.html`, `source/index.body.html`: page content
-- `source/qa_u2.py`, `source/qa_u3.py`, `source/qa_u4.py`: Q&A content (English + Arabic); `source/qa_render.py` builds the Q&A pages
+- `source/u1.body.html`, `source/u2.body.html`, `source/u3.body.html`, `source/u4.body.html`, `source/index.body.html`: page content
+- `source/qa_u1.py`, `source/qa_u2.py`, `source/qa_u3.py`, `source/qa_u4.py`: Q&A content (English + Arabic); `source/qa_render.py` builds the Q&A pages
 - `source/build.py`: glossaries + build step
 - `source/imgs.json`: embedded diagrams
 

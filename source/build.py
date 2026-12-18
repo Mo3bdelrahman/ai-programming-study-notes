@@ -4,7 +4,8 @@ OUT = os.path.dirname(D)  # repo root
 css = open(os.path.join(D, 'style.css'), encoding='utf-8').read()
 import sys
 sys.path.insert(0, D)
-PAGES = [('index.html', 'Home'), ('unit2-cybersecurity-notes.html', 'Unit 2 notes'), ('unit2-qa.html', 'Unit 2 Q&amp;A'),
+PAGES = [('index.html', 'Home'), ('unit1-it-and-society-notes.html', 'Unit 1 notes'), ('unit1-qa.html', 'Unit 1 Q&amp;A'),
+         ('unit2-cybersecurity-notes.html', 'Unit 2 notes'), ('unit2-qa.html', 'Unit 2 Q&amp;A'),
          ('unit3-web-applications-notes.html', 'Unit 3 notes'), ('unit3-qa.html', 'Unit 3 Q&amp;A'),
          ('unit4-web-media-design-notes.html', 'Unit 4 notes'), ('unit4-qa.html', 'Unit 4 Q&amp;A')]
 
@@ -15,6 +16,49 @@ def nav(current):
 
 imgs = json.load(open(os.path.join(D, 'imgs.json')))
 
+G1 = [
+ ("Information technology (IT)", "Using computers and networks to handle information", "تكنولوجيا المعلومات"),
+ ("ENIAC / vacuum tube", "An early computer / the part early computers used", "إنياك / الصمام المفرغ"),
+ ("Cloud computing", "IT delivered as a service over the Internet", "الحوسبة السحابية"),
+ ("Moore's Law", "Transistors per chip double about every two years", "قانون مور"),
+ ("Transistor", "A tiny switch on a chip", "الترانزستور"),
+ ("Quantum tunneling", "Electrons slipping through barriers in tiny circuits", "النفق الكمّي"),
+ ("Leakage current", "Current escaping by accident", "تسرّب التيار"),
+ ("Parallel processing", "Many processor cores working at once", "المعالجة المتوازية"),
+ ("SNS", "Services to connect, post and share", "شبكات التواصل الاجتماعي"),
+ ("E-commerce (EC)", "Buying and selling over the Internet", "التجارة الإلكترونية"),
+ ("Remote work", "Working from home or elsewhere via the Internet", "العمل عن بُعد"),
+ ("Online learning", "Classes and materials over the Internet", "التعلم عبر الإنترنت"),
+ ("Cashless payment", "Paying with e-money, QR codes or cards", "الدفع غير النقدي"),
+ ("Autonomous driving", "AI drives a vehicle without a human", "القيادة الذاتية"),
+ ("Edge computing", "Processing data instantly on the device itself", "الحوسبة الطرفية"),
+ ("AR (Augmented Reality)", "Digital information on top of the real world", "الواقع المعزز"),
+ ("VR (Virtual Reality)", "Immersion in a computer-made virtual space", "الواقع الافتراضي"),
+ ("Quantum computing", "Quantum mechanics to speed up very hard calculations", "الحوسبة الكمّية"),
+ ("Artificial Intelligence (AI)", "Computers performing intelligent human behaviour", "الذكاء الاصطناعي"),
+ ("Machine learning", "Learning patterns from data to predict and judge", "تعلم الآلة"),
+ ("Deep learning", "Machine learning with neural networks and big data", "التعلم العميق"),
+ ("Neural network", "A brain-like system of connected parts", "الشبكة العصبية"),
+ ("Generative AI", "AI that creates new text, images, audio", "الذكاء الاصطناعي التوليدي"),
+ ("Hallucination", "AI output that sounds right but is false", "الهلوسة"),
+ ("Recommendation system", "Predicts what you like from past behaviour", "نظام الترشيح (التوصية)"),
+ ("Voice assistant", "Understands spoken commands and does them", "المساعد الصوتي"),
+ ("Machine translation", "Automatic translation by AI", "الترجمة الآلية"),
+ ("Face recognition", "Detecting and identifying faces", "التعرف على الوجه"),
+ ("Image-diagnosis AI", "Finds diseases in X-ray and CT images", "التشخيص بالصور بالذكاء الاصطناعي"),
+ ("Predictive maintenance", "Predicting failures before they happen", "الصيانة التنبؤية"),
+ ("Training data", "The data an AI learns from", "بيانات التدريب"),
+ ("Black-box problem", "Unclear how the AI reached its judgment", "مشكلة الصندوق الأسود"),
+ ("Algorithmic bias", "Unfair AI results caused by biased data", "التحيز الخوارزمي"),
+ ("Proxy variable", "A variable that indirectly stands for another attribute", "المتغير البديل"),
+ ("Privacy", "Control over your personal data", "الخصوصية"),
+ ("Explainable AI (XAI)", "Lets humans understand why an AI decided", "الذكاء الاصطناعي القابل للتفسير"),
+ ("Responsibility", "Who answers when AI is wrong", "المسؤولية"),
+ ("Fairness", "No unjust discrimination", "العدالة / الإنصاف"),
+ ("Transparency", "Showing clearly how the AI decides", "الشفافية"),
+ ("Privacy protection", "Handling personal information properly", "حماية الخصوصية"),
+ ("Accountability", "Being answerable for the AI's decisions", "المساءلة"),
+]
 G2 = [
  ("Cybersecurity", "Protecting computers, networks and data from attacks", "الأمن السيبراني"),
  ("Cryptography / Encryption", "Scrambling data so only the right person can read it", "التشفير"),
@@ -128,7 +172,7 @@ G4 = [
 def rows(g):
     return '\n'.join(f'<tr><td><b>{t}</b></td><td>{m}</td><td class="arc" dir="rtl" lang="ar">{a}</td></tr>' for t, m, a in g)
 
-for src, g, out in [('u2.body.html', G2, 'unit2-cybersecurity-notes.html'), ('u3.body.html', G3, 'unit3-web-applications-notes.html'),
+for src, g, out in [('u1.body.html', G1, 'unit1-it-and-society-notes.html'), ('u2.body.html', G2, 'unit2-cybersecurity-notes.html'), ('u3.body.html', G3, 'unit3-web-applications-notes.html'),
                      ('u4.body.html', G4, 'unit4-web-media-design-notes.html')]:
     s = open(os.path.join(D, src), encoding='utf-8').read()
     s = s.replace('{{CSS}}', css).replace('{{GLOSS}}', rows(g))

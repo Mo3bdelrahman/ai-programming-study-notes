@@ -1,5 +1,6 @@
-"""Render the bilingual Q&A pages (unit2-qa.html, unit3-qa.html, unit4-qa.html)."""
+"""Render the bilingual Q&A pages (unit1-qa.html, unit2-qa.html, unit3-qa.html, unit4-qa.html)."""
 import os
+from qa_u1 import UNIT1
 from qa_u2 import UNIT2
 from qa_u3 import UNIT3
 from qa_u4 import UNIT4
@@ -9,6 +10,10 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '&family=Cairo:wght@400;700&display=swap" rel="stylesheet">')
 
 UNITS = [
+    dict(out='unit1-qa.html', data=UNIT1, colour='#b03a26', ink='light-dark(#b03a26,#ffa08f)',
+         title='Unit 1 Q&amp;A: Information Technology and Society', h1='IT and Society: Questions &amp; Answers',
+         ar='الوحدة الأولى: تكنولوجيا المعلومات والمجتمع · أسئلة وأجوبة', kicker='Unit 1 · Book pages 4–32',
+         notes='unit1-it-and-society-notes.html'),
     dict(out='unit2-qa.html', data=UNIT2, colour='#0b6e6e', ink='light-dark(#0b6e6e,#5fd1c9)',
          title='Unit 2 Q&amp;A: Cybersecurity', h1='Cybersecurity: Questions &amp; Answers',
          ar='الوحدة الثانية: الأمن السيبراني · أسئلة وأجوبة', kicker='Unit 2 · Book pages 33–54',
