@@ -80,10 +80,6 @@ svg text{font-family:Inter,sans-serif}
 @media print{.hero{background:#fff;color:#000}.route a{color:#000;border-color:#999}details{display:block}}
 figure:has(>svg){overflow-x:auto}
 @media(max-width:600px){figure>svg{min-width:540px}}
-.topnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#0d1720;color:#fff;font:600 15px Inter,sans-serif;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.topnav a{color:#fff;text-decoration:none;opacity:.8}
-.topnav a:hover,.topnav a.on{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.topnav .home{opacity:1;font-family:Outfit,sans-serif;font-size:17px;margin-right:auto}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .bar button{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .bar button[aria-pressed=true]{background:var(--unit);color:#fff;border-color:var(--unit)}
@@ -115,12 +111,44 @@ body.only-en .qa details.ar,body.only-en .arh,body.only-en .secqa h3 span{displa
 body.only-ar .qa details.en{display:none}
 body.only-ar .qa details+details{border-top:0}
 @media(max-width:600px){.bar{flex-wrap:nowrap;overflow-x:auto;gap:6px}.bar .sp{display:none}.bar button{flex:none;padding:6px 12px;font-size:14px;min-height:36px}}
+.topnav{position:relative;z-index:50;display:flex;gap:10px 16px;align-items:center;background:#0d1720;color:#fff;font:600 15px Inter,sans-serif;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.topnav a{color:#fff;text-decoration:none}
+.topnav .home{font-family:Outfit,sans-serif;font-size:17px;white-space:nowrap}
+.topnav .here{margin-right:auto;font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav .home:only-child,.topnav .home+.menu{margin-left:auto}
+.topnav .menu{position:relative;margin:0 0 0 auto;padding:0;border:0;border-radius:0}
+.topnav .here+.menu{margin-left:0}
+@media print{.topnav{display:none}}
+.topnav summary{list-style:none;cursor:pointer;border:1px solid #ffffff55;border-radius:999px;padding:6px 14px;white-space:nowrap;user-select:none}
+.topnav summary::-webkit-details-marker{display:none}
+.topnav summary:hover,.topnav .menu[open] summary{background:#ffffff1f}
+.topnav summary:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}
+.topnav .panel{position:absolute;right:0;top:calc(100% + 8px);width:min(560px,calc(100vw - 32px));display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:#0d1720;border:1px solid #ffffff2e;border-radius:14px;box-shadow:0 14px 40px #0008}
+.topnav .ugroup{border-radius:10px;background:#ffffff0d;border-top:4px solid var(--u);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.topnav .ugroup.cur{background:#ffffff1c}
+.topnav .uhead small{display:block;font-size:12px;opacity:.7;font-weight:600}
+.topnav .uhead b{display:block;font:700 16px/1.25 Outfit,sans-serif}
+.topnav .uhead span{display:block;font:400 13px Cairo,Tahoma,sans-serif;opacity:.8;text-align:right}
+.topnav .ulinks{display:flex;gap:6px;margin-top:auto}
+.topnav .ulinks a{flex:1;background:#fff;color:#14202b;border-radius:8px;padding:6px 8px;font-size:14px;line-height:1.2}
+.topnav .ulinks a span{display:block;font:400 12px Cairo,Tahoma,sans-serif;opacity:.7}
+.topnav .ulinks a:hover{background:#ffe9a8}
+.topnav .ulinks a.on{background:var(--u);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+@media (max-width:560px){.topnav .panel{grid-template-columns:1fr;right:-4px}.topnav .here{display:none}.topnav .home{margin-right:auto}}
 
 :root{--unit:#0b6e6e;--unitInk:light-dark(#0b6e6e,#5fd1c9)}
 </style>
 </head>
 <body>
-<nav class="topnav"><a class="home" href="index.html">Programming &amp; AI notes</a><a href="unit1-it-and-society-notes.html">Unit 1 notes</a><a href="unit1-qa.html">Unit 1 Q&amp;A</a><a href="unit2-cybersecurity-notes.html">Unit 2 notes</a><a href="unit2-qa.html" class="on">Unit 2 Q&amp;A</a><a href="unit3-web-applications-notes.html">Unit 3 notes</a><a href="unit3-qa.html">Unit 3 Q&amp;A</a><a href="unit4-web-media-design-notes.html">Unit 4 notes</a><a href="unit4-qa.html">Unit 4 Q&amp;A</a></nav>
+<nav class="topnav" aria-label="Site"><a class="home" href="index.html">Programming &amp; AI notes</a><span class="here">Unit 2 · Q&amp;A</span><details class="menu"><summary>All units <span aria-hidden="true">▾</span></summary><div class="panel"><div class="ugroup" style="--u:#b03a26"><div class="uhead"><small>Unit 1</small><b>Information Technology and Society</b><span dir="rtl" lang="ar">تكنولوجيا المعلومات والمجتمع</span></div><div class="ulinks"><a href="unit1-it-and-society-notes.html">Study notes<span lang="ar">الملخص</span></a><a href="unit1-qa.html">Q&amp;A<span lang="ar">أسئلة وأجوبة</span></a></div></div><div class="ugroup cur" style="--u:#0b6e6e"><div class="uhead"><small>Unit 2</small><b>Cybersecurity</b><span dir="rtl" lang="ar">الأمن السيبراني</span></div><div class="ulinks"><a href="unit2-cybersecurity-notes.html">Study notes<span lang="ar">الملخص</span></a><a href="unit2-qa.html" class="on" aria-current="page">Q&amp;A<span lang="ar">أسئلة وأجوبة</span></a></div></div><div class="ugroup" style="--u:#2443a8"><div class="uhead"><small>Unit 3</small><b>Web Applications</b><span dir="rtl" lang="ar">تطبيقات الويب</span></div><div class="ulinks"><a href="unit3-web-applications-notes.html">Study notes<span lang="ar">الملخص</span></a><a href="unit3-qa.html">Q&amp;A<span lang="ar">أسئلة وأجوبة</span></a></div></div><div class="ugroup" style="--u:#7b2d8e"><div class="uhead"><small>Unit 4</small><b>Web and Media Design</b><span dir="rtl" lang="ar">تصميم الويب والوسائط</span></div><div class="ulinks"><a href="unit4-web-media-design-notes.html">Study notes<span lang="ar">الملخص</span></a><a href="unit4-qa.html">Q&amp;A<span lang="ar">أسئلة وأجوبة</span></a></div></div></div></details></nav><script>
+{
+  const m = document.querySelector('.topnav .menu');
+  if (m) {
+    document.addEventListener('click', e => { if (m.open && !m.contains(e.target)) m.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  }
+}
+</script>
 <header class="band hero">
   <div class="in">
     <div class="kicker">Unit 2 · Book pages 33–54</div>

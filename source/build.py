@@ -4,15 +4,45 @@ OUT = os.path.dirname(D)  # repo root
 css = open(os.path.join(D, 'style.css'), encoding='utf-8').read()
 import sys
 sys.path.insert(0, D)
-PAGES = [('index.html', 'Home'), ('unit1-it-and-society-notes.html', 'Unit 1 notes'), ('unit1-qa.html', 'Unit 1 Q&amp;A'),
-         ('unit2-cybersecurity-notes.html', 'Unit 2 notes'), ('unit2-qa.html', 'Unit 2 Q&amp;A'),
-         ('unit3-web-applications-notes.html', 'Unit 3 notes'), ('unit3-qa.html', 'Unit 3 Q&amp;A'),
-         ('unit4-web-media-design-notes.html', 'Unit 4 notes'), ('unit4-qa.html', 'Unit 4 Q&amp;A')]
+UNITS_NAV = [
+    (1, 'Information Technology and Society', 'تكنولوجيا المعلومات والمجتمع', '#b03a26',
+     'unit1-it-and-society-notes.html', 'unit1-qa.html'),
+    (2, 'Cybersecurity', 'الأمن السيبراني', '#0b6e6e',
+     'unit2-cybersecurity-notes.html', 'unit2-qa.html'),
+    (3, 'Web Applications', 'تطبيقات الويب', '#2443a8',
+     'unit3-web-applications-notes.html', 'unit3-qa.html'),
+    (4, 'Web and Media Design', 'تصميم الويب والوسائط', '#7b2d8e',
+     'unit4-web-media-design-notes.html', 'unit4-qa.html'),
+]
+
+NAV_JS = """<script>
+{
+  const m = document.querySelector('.topnav .menu');
+  if (m) {
+    document.addEventListener('click', e => { if (m.open && !m.contains(e.target)) m.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  }
+}
+</script>"""
+
 
 def nav(current):
-    on = ' class="on"'
-    links = ''.join('<a href="%s"%s>%s</a>' % (h, on if h == current else '', t) for h, t in PAGES[1:])
-    return f'<nav class="topnav"><a class="home" href="index.html">Programming &amp; AI notes</a>{links}</nav>'
+    here = ''
+    groups = []
+    for n, en, ar, colour, notes, qa in UNITS_NAV:
+        links = []
+        for href, label, arl in ((notes, 'Study notes', 'الملخص'), (qa, 'Q&amp;A', 'أسئلة وأجوبة')):
+            cur = href == current
+            if cur:
+                here = f'Unit {n} · ' + ('Notes' if href == notes else 'Q&amp;A')
+            links.append(f'<a href="{href}"{' class="on" aria-current="page"' if cur else ''}>{label}<span lang="ar">{arl}</span></a>')
+        groups.append(f'<div class="ugroup{' cur' if current in (notes, qa) else ''}" style="--u:{colour}">'
+                      f'<div class="uhead"><small>Unit {n}</small><b>{en}</b><span dir="rtl" lang="ar">{ar}</span></div>'
+                      f'<div class="ulinks">{"".join(links)}</div></div>')
+    here_html = f'<span class="here">{here}</span>' if here else ''
+    return (f'<nav class="topnav" aria-label="Site"><a class="home" href="index.html">Programming &amp; AI notes</a>{here_html}'
+            f'<details class="menu"><summary>All units <span aria-hidden="true">▾</span></summary>'
+            f'<div class="panel">{"".join(groups)}</div></details></nav>{NAV_JS}')
 
 imgs = json.load(open(os.path.join(D, 'imgs.json')))
 
