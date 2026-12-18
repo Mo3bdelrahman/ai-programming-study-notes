@@ -5,7 +5,8 @@ css = open(os.path.join(D, 'style.css'), encoding='utf-8').read()
 import sys
 sys.path.insert(0, D)
 PAGES = [('index.html', 'Home'), ('unit2-cybersecurity-notes.html', 'Unit 2 notes'), ('unit2-qa.html', 'Unit 2 Q&amp;A'),
-         ('unit3-web-applications-notes.html', 'Unit 3 notes'), ('unit3-qa.html', 'Unit 3 Q&amp;A')]
+         ('unit3-web-applications-notes.html', 'Unit 3 notes'), ('unit3-qa.html', 'Unit 3 Q&amp;A'),
+         ('unit4-web-media-design-notes.html', 'Unit 4 notes'), ('unit4-qa.html', 'Unit 4 Q&amp;A')]
 
 def nav(current):
     on = ' class="on"'
@@ -86,10 +87,49 @@ G3 = [
  ("Interactivity", "The page reacts to what you do", "التفاعلية"),
 ]
 
+G4 = [
+ ("Medium / Media", "A way of carrying information to people (TV, radio, website…)", "الوسيلة / وسائل الإعلام"),
+ ("One-way", "Information goes from sender to receiver only", "اتجاه واحد"),
+ ("Two-way", "Users can respond and share", "اتجاهين (تفاعلي)"),
+ ("SNS", "Social networking services; spreads news fastest", "شبكات التواصل الاجتماعي"),
+ ("Target audience", "The group of people you want to reach", "الجمهور المستهدف"),
+ ("Word of mouth", "People passing information to each other", "النشر من شخص لشخص"),
+ ("Cached page", "A saved copy of a page that can open without the Internet", "صفحة مخزّنة مؤقتاً"),
+ ("Persona", "A typical user pictured as a concrete person", "الشخصية الافتراضية (البرسونا)"),
+ ("Wireframe", "A layout blueprint with no colour or decoration", "المخطط الهيكلي للصفحة"),
+ ("Stakeholders", "People who have a say in the project", "أصحاب المصلحة"),
+ ("CRAP principles", "Contrast, Repetition, Alignment, Proximity", "مبادئ التصميم الأربعة"),
+ ("Contrast", "Make the most important things stand out", "التباين"),
+ ("Repetition", "Reuse the same style for consistency", "التكرار"),
+ ("Alignment", "Line elements up on a common baseline", "المحاذاة"),
+ ("Proximity", "Put related items close together", "التقارب"),
+ ("User-Centered Design (UCD)", "Designing from the user's perspective", "التصميم المتمحور حول المستخدم"),
+ ("Usability", "How easily users can use the site", "سهولة الاستخدام"),
+ ("Accessibility", "Usable by a wide range of people", "إمكانية الوصول"),
+ ("Qualitative evaluation", "The “why”, from users' voices and behaviour", "التقييم النوعي"),
+ ("Quantitative evaluation", "The “how much”, from numbers", "التقييم الكمّي"),
+ ("Usability testing", "Watching real users try the site", "اختبار سهولة الاستخدام"),
+ ("Interview", "Asking users directly about needs and problems", "المقابلة"),
+ ("Web analytics", "Numbers on how a site is accessed", "تحليلات الويب"),
+ ("PV (Page View)", "Total number of times a page was viewed", "مرات مشاهدة الصفحة"),
+ ("Bounce rate", "Share of visits that leave after the first page", "معدل الارتداد"),
+ ("Conversion rate (CVR)", "Share of visits that reach the target action", "معدل التحويل"),
+ ("Heuristic evaluation", "Experts check the UI by rules of thumb", "التقييم الاستدلالي (بخبرة الخبراء)"),
+ ("UI (User Interface)", "The screens and controls the user works with", "واجهة المستخدم"),
+ ("PDCA cycle", "Plan → Do → Check → Act, repeated", "دورة خطط، نفّذ، افحص، تصرّف"),
+ ("Continuous improvement", "Getting better a little at a time", "التحسين المستمر"),
+ ("Design thinking", "Solving problems from the user's view in five steps", "التفكير التصميمي"),
+ ("Empathize / Define / Ideate", "Understand the user / state the problem / make many ideas", "التعاطف / تحديد المشكلة / توليد الأفكار"),
+ ("Prototype", "A quick, testable draft", "النموذج الأولي"),
+ ("A/B testing", "Compare two options with real data", "اختبار A/B (المقارنة بين نسختين)"),
+ ("Iterate", "Repeat the loop to improve", "التكرار للتحسين"),
+]
+
 def rows(g):
     return '\n'.join(f'<tr><td><b>{t}</b></td><td>{m}</td><td class="arc" dir="rtl" lang="ar">{a}</td></tr>' for t, m, a in g)
 
-for src, g, out in [('u2.body.html', G2, 'unit2-cybersecurity-notes.html'), ('u3.body.html', G3, 'unit3-web-applications-notes.html')]:
+for src, g, out in [('u2.body.html', G2, 'unit2-cybersecurity-notes.html'), ('u3.body.html', G3, 'unit3-web-applications-notes.html'),
+                     ('u4.body.html', G4, 'unit4-web-media-design-notes.html')]:
     s = open(os.path.join(D, src), encoding='utf-8').read()
     s = s.replace('{{CSS}}', css).replace('{{GLOSS}}', rows(g))
     for k, v in imgs.items():

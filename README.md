@@ -11,6 +11,8 @@ Simple study notes made from the *Programming and Artificial Intelligence* textb
 | [unit2-qa.html](unit2-qa.html) | Unit 2: 58 questions & answers, English + Arabic |
 | [unit3-web-applications-notes.html](unit3-web-applications-notes.html) | Unit 3: Web Applications notes (lessons 3-1 to 3-3) |
 | [unit3-qa.html](unit3-qa.html) | Unit 3: 44 questions & answers, English + Arabic |
+| [unit4-web-media-design-notes.html](unit4-web-media-design-notes.html) | Unit 4: Web and Media Design notes (lessons 4-1 to 4-4) |
+| [unit4-qa.html](unit4-qa.html) | Unit 4: 67 questions & answers, English + Arabic |
 
 The Q&A pages cover every point of each unit plus the book's exercises. Each question is shown in English and Arabic; tap to reveal the answer. Buttons switch language (both / English / Arabic), show only VIP questions, or open/hide all answers.
 
@@ -25,8 +27,8 @@ python3 source/build.py
 ```
 
 - `source/style.css`: shared look
-- `source/u2.body.html`, `source/u3.body.html`, `source/index.body.html`: page content
-- `source/qa_u2.py`, `source/qa_u3.py`: Q&A content (English + Arabic); `source/qa_render.py` builds the Q&A pages
+- `source/u2.body.html`, `source/u3.body.html`, `source/u4.body.html`, `source/index.body.html`: page content
+- `source/qa_u2.py`, `source/qa_u3.py`, `source/qa_u4.py`: Q&A content (English + Arabic); `source/qa_render.py` builds the Q&A pages
 - `source/build.py`: glossaries + build step
 - `source/imgs.json`: embedded diagrams
 

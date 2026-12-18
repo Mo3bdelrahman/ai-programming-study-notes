@@ -1,0 +1,388 @@
+<title>Web and Media Design Unit 4 Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;600&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+:root{--unit:#7b2d8e;--unitInk:light-dark(#7b2d8e,#d9a3ea)}
+</style>
+
+<header class="band hero">
+  <div class="in">
+    <div class="kicker">Programming &amp; AI · 2nd Year · Unit 4 · Book pages 75–101</div>
+    <h1>Web and Media Design</h1>
+    <p class="lead">Why a website at all, how to plan it around real users, how to measure if it works, and how to keep making it better.</p>
+    <nav class="route">
+      <a href="#l41"><small>Lesson 4-1</small><b>Types of Media</b><span>Match the medium to the purpose and audience.</span></a>
+      <a href="#l42"><small>Lesson 4-2</small><b>Information Design &amp; UX</b><span>Persona → wireframe → CRAP → UCD.</span></a>
+      <a href="#l43"><small>Lesson 4-3</small><b>Evaluating Websites</b><span>Numbers show how much; users show why.</span></a>
+      <a href="#l44"><small>Lesson 4-4</small><b>Iterative Improvement</b><span>PDCA, design thinking, A/B testing.</span></a>
+    </nav>
+    <div class="legend">
+      <span><i style="background:#ffd23f"></i>VIP = must remember for the exam</span>
+      <span><i style="background:#43c27a"></i>Arabic note</span>
+      <span><i style="background:#7aa2ff"></i>Conclusion</span>
+      <span><i style="background:#ff9a63"></i>Memory trick</span>
+      <span><a href="#glossary" style="color:#fff">Jump to glossary →</a></span>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+
+<!-- ================= LESSON 4-1 ================= -->
+<article class="lesson" id="l41">
+  <div class="num">Lesson 4-1</div>
+  <h2>Types and Characteristics of Media</h2>
+  <div class="goal"><b>Big idea</b>Every medium (TV, radio, newspaper, website, SNS) has its own <b>strengths</b> and <b>constraints</b>. The smart choice depends on the <b>purpose</b> and the <b>target audience</b>, and often we <b>combine</b> several media.</div>
+
+  <section class="part">
+    <h3><em>1.</em> One-way and two-way media</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>One-way</b> = information goes from the <b>sender to the receiver only</b>. The receiver cannot answer.
+      <br><b>Two-way</b> = users can <b>respond and share</b>.</div>
+    <figure>
+      <svg viewBox="0 0 760 230" role="img" aria-label="One-way media versus two-way media">
+        <defs><marker id="m1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+        <g text-anchor="middle">
+          <rect x="8" y="20" width="360" height="190" rx="16" fill="none" stroke="var(--ink)" stroke-width="3"/>
+          <text x="188" y="52" font-size="22" font-weight="700" fill="var(--ink)">One-way</text>
+          <rect x="30" y="80" width="110" height="70" rx="12" fill="#7b2d8e"/><text x="85" y="122" fill="#fff" font-size="18" font-weight="700">Sender</text>
+          <rect x="236" y="80" width="110" height="70" rx="12" fill="#e0662a"/><text x="291" y="122" fill="#fff" font-size="18" font-weight="700">Receiver</text>
+          <path d="M146 115H228" stroke="var(--ink)" stroke-width="4" marker-end="url(#m1)"/>
+          <text x="188" y="190" font-size="16" fill="var(--ink)">TV · radio · newspaper</text>
+
+          <rect x="392" y="20" width="360" height="190" rx="16" fill="none" stroke="var(--ink)" stroke-width="3"/>
+          <text x="572" y="52" font-size="22" font-weight="700" fill="var(--ink)">Two-way</text>
+          <rect x="414" y="80" width="110" height="70" rx="12" fill="#7b2d8e"/><text x="469" y="122" fill="#fff" font-size="18" font-weight="700">Sender</text>
+          <rect x="620" y="80" width="110" height="70" rx="12" fill="#1f8f4e"/><text x="675" y="122" fill="#fff" font-size="18" font-weight="700">Users</text>
+          <path d="M530 102H612" stroke="var(--ink)" stroke-width="4" marker-end="url(#m1)"/>
+          <path d="M614 130H532" stroke="var(--ink)" stroke-width="4" marker-end="url(#m1)"/>
+          <text x="572" y="190" font-size="16" fill="var(--ink)">SNS · website (forms, comments)</text>
+        </g>
+      </svg>
+      <figcaption>Drawn for these notes: one-way media only send; two-way media let people answer back.</figcaption>
+    </figure>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>TV, radio and newspapers are one-way.</li><li>SNS is two-way.</li><li>A website is basically one-way, but can be two-way through forms and comments.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>2.</em> Comparing the five media</h3>
+    <div class="box vip"><span class="flag">VIP</span>
+      <div class="scroll"><table>
+        <tr><th>Medium</th><th>Information conveyed</th><th>Characteristics</th></tr>
+        <tr><td><b>TV</b></td><td>Video + audio</td><td>Reaches <b>many people at the same time</b>. Sight and hearing. <b>One-way</b>.</td></tr>
+        <tr><td><b>Radio</b></td><td>Audio</td><td><b>Hearing only</b>. Received <b>almost anywhere</b>, even while doing other tasks. <b>One-way</b>.</td></tr>
+        <tr><td><b>Newspaper</b></td><td>Text + images</td><td><b>Stays on paper</b>. Read <b>without the Internet</b>. <b>One-way</b>.</td></tr>
+        <tr><td><b>Website</b></td><td>Text + images + video + audio</td><td>Combines <b>diverse</b> information. <b>Updated any time</b>. Basically one-way, but <b>two-way</b> is possible (forms, comments).</td></tr>
+        <tr><td><b>SNS</b></td><td>Text + images + video + audio</td><td><b>Spreads information fastest</b>. Users <b>post and share</b>. <b>Two-way</b>.</td></tr>
+      </table></div></div>
+    <div class="box tip"><span class="lab">Trap in exams</span><b>Radio</b> is audio only, <b>not</b> video. <b>TV</b> is <b>not</b> two-way. <b>Newspapers</b> do <b>not</b> spread information fast; <b>SNS</b> does.</div>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      كل <b>وسيلة إعلام (Medium)</b> ليها مميزات وعيوب: <b>التلفزيون</b> بيوصل لناس كتير في نفس الوقت بالصوت والصورة بس في اتجاه واحد. <b>الراديو</b> صوت بس وتسمعه في أي مكان. <b>الجرنال</b> ورق تقراه من غير إنترنت. <b>الموقع</b> بيجمع نص وصور وفيديو وتقدر تحدّثه في أي وقت. و<b>السوشيال ميديا (SNS)</b> أسرع حاجة في نشر المعلومة والناس بتشارك فيها (اتجاهين).</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>TV = many people at once.</li><li>Radio = sound anywhere.</li><li>Newspaper = paper, no Internet.</li><li>Website = everything, updatable.</li><li>SNS = fastest spreading, two-way.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>3.</em> Strengths and constraints of websites</h3>
+    <div class="box vip"><span class="flag">VIP</span>
+      <div class="scroll"><table>
+        <tr><th>Strengths (5)</th><th>Constraints (3)</th></tr>
+        <tr><td><ol>
+          <li>Combines <b>text, images and video</b>.</li>
+          <li>Can be <b>updated at any time</b>.</li>
+          <li>Accessed from <b>almost anywhere</b> in the world.</li>
+          <li><b>Two-way</b> interaction through forms and comments.</li>
+          <li>Just a <b>browser</b>; no app to install.</li></ol></td>
+        <td><ol>
+          <li>Normally needs an <b>Internet connection</b> (unless the page is cached).</li>
+          <li>Information does <b>not reach users unless they actively access it</b>.</li>
+          <li>Display and loading <b>speed differs</b> by device and network.</li></ol></td></tr>
+      </table></div></div>
+    <div class="box tip"><span class="lab">Memory trick</span>Strengths = "<b>D-U-G-T-B</b>": <b>D</b>iverse, <b>U</b>pdatable, <b>G</b>lobal, <b>T</b>wo-way, <b>B</b>rowser only.
+      <br>Constraints = "<b>Net, Seek, Speed</b>": needs the <b>Net</b>, users must <b>seek</b> it, <b>speed</b> varies.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>A website has strengths that one-way media lack.</li><li>But it needs the Internet and only reaches people who look for it.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>4.</em> Choosing media for a purpose</h3>
+    <div class="box vip"><span class="flag">VIP</span>
+      <div class="scroll"><table>
+        <tr><th>Purpose</th><th>Suitable media</th><th>Reason</th></tr>
+        <tr><td>Inform <b>many people at once</b></td><td>TV, SNS ads</td><td>Wide reach</td></tr>
+        <tr><td>Give <b>detailed information</b></td><td>Website</td><td>No limit on amount; viewed any time</td></tr>
+        <tr><td>Reach <b>specific people directly</b></td><td>Email, direct messages</td><td>Delivered one by one</td></tr>
+        <tr><td>Spread by <b>word of mouth</b></td><td>SNS</td><td>Users share it themselves</td></tr>
+      </table></div></div>
+    <p>In real life, media are <b>combined</b>. Example: a <b>TV ad</b> sends viewers to a <b>website</b>, and the website asks them to share on <b>SNS</b>.</p>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      اختار الوسيلة حسب <b>الهدف (Purpose)</b> و<b>الجمهور (Audience)</b>: عايز توصل لناس كتير بسرعة؟ تلفزيون أو إعلان سوشيال. عايز تفاصيل كتير؟ موقع. عايز توصل لشخص معيّن؟ إيميل أو رسالة. عايز الناس تنشرها لبعض؟ سوشيال ميديا. وفي الحقيقة بنستخدم <b>أكتر من وسيلة مع بعض</b>.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>No medium is best for everything.</li><li>Ask: wide reach, full detail, direct message, or spreading?</li><li>Combine media so each does what it does best.</li></ul></div>
+  </section>
+
+  <details><summary>Quick self-check</summary>
+    <ol><li>TV allows two-way interaction. → <b>False</b> (TV is one-way).</li>
+    <li>A website can normally be viewed without the Internet. → <b>False</b>.</li>
+    <li>Detailed product specs, any time → <b>Website</b>. Word of mouth → <b>SNS</b>. Video to many people at once → <b>TV</b>. Campaign to existing customers → <b>Email</b>.</li></ol></details>
+</article>
+
+<!-- ================= LESSON 4-2 ================= -->
+<article class="lesson" id="l42">
+  <div class="num">Lesson 4-2</div>
+  <h2>Information Design and User Experience for Websites</h2>
+  <div class="goal"><b>Big idea</b>Good design starts from the <b>user</b>, not the creator: picture the user (<b>persona</b>), decide what goes where (<b>wireframe</b>), make it clear (<b>CRAP</b>), and keep every choice on the user's side (<b>UCD</b>).</div>
+
+  <figure>
+    <svg viewBox="0 0 760 150" role="img" aria-label="Design order: persona, wireframe, CRAP, UCD">
+      <defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+      <g text-anchor="middle">
+        <rect x="8" y="20" width="150" height="90" rx="14" fill="#7b2d8e"/><text x="83" y="58" fill="#fff" font-size="20" font-weight="700">Persona</text><text x="83" y="84" fill="#fff" font-size="15">WHO is the user?</text>
+        <rect x="203" y="20" width="150" height="90" rx="14" fill="#2443a8"/><text x="278" y="58" fill="#fff" font-size="20" font-weight="700">Wireframe</text><text x="278" y="84" fill="#fff" font-size="14">WHAT goes WHERE?</text>
+        <rect x="398" y="20" width="150" height="90" rx="14" fill="#e0662a"/><text x="473" y="58" fill="#fff" font-size="20" font-weight="700">CRAP</text><text x="473" y="84" fill="#fff" font-size="15">make it CLEAR</text>
+        <rect x="593" y="20" width="159" height="90" rx="14" fill="#1f8f4e"/><text x="672" y="58" fill="#fff" font-size="20" font-weight="700">UCD</text><text x="672" y="84" fill="#fff" font-size="15">decide for the USER</text>
+        <text x="380" y="140" font-size="15" fill="var(--ink)">Colours and fonts come AFTER the wireframe, never first.</text>
+      </g>
+      <path d="M162 65h30" stroke="var(--ink)" stroke-width="4" marker-end="url(#m2)"/><path d="M357 65h30" stroke="var(--ink)" stroke-width="4" marker-end="url(#m2)"/><path d="M552 65h30" stroke="var(--ink)" stroke-width="4" marker-end="url(#m2)"/>
+    </svg>
+    <figcaption>Drawn for these notes: the order of the lesson. Design from the user inward.</figcaption>
+  </figure>
+
+  <section class="part">
+    <h3><em>1.</em> Persona</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Persona</b> = a <b>typical user</b> of the website, pictured as a <b>concrete person</b>. We choose details like <b>age, occupation, purpose and challenges</b>.
+      <br><b>Why?</b> Designers think about "<b>what this user needs</b>", so the design does not drift.</div>
+    <p>Book example: a person in their <b>30s</b>, an <b>office worker</b>, who wants to <b>compare products on a smartphone</b> during the commute and get information <b>in a short time</b>.</p>
+    <div class="box tip"><span class="lab">Trap in exams</span>The <b>server's performance</b> is <b>NOT</b> part of a persona. A persona is about the <b>person</b>, not the technology.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Persona = one imaginary but realistic user.</li><li>Age, job, purpose, challenges.</li><li>Keeps the team focused on the user's needs.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>2.</em> Wireframe</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Wireframe</b> = a <b>rough blueprint of the layout</b> of a web page. It has <b>no colour and no decoration</b>. It decides the <b>placement and priority</b> of information.</div>
+    <figure><img src="{{x-083-011}}" alt="Wireframe example: header, navigation, main content, sidebar, footer"><figcaption>From the textbook: Wireframe Example (p. 82). Structure first, visual design later.</figcaption></figure>
+    <p><b>Why decide the layout before colours and fonts?</b> If colours and fonts come first, people argue about <b>personal taste</b>. Fixing <b>what goes where</b> first makes it easier for <b>stakeholders to agree</b>.</p>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      <b>البرسونا (Persona)</b> هي صورة لمستخدم نموذجي كأنه شخص حقيقي (سنه، شغله، هدفه، مشاكله) عشان نفكّر في احتياجاته. و<b>الواير فريم (Wireframe)</b> هو رسم تخطيطي للصفحة من غير ألوان ولا زينة، بيحدد كل معلومة مكانها فين وأهميتها قد إيه. بنعمله قبل الألوان عشان النقاش مايتحولش لـ"أنا بحب اللون ده" ويبقى سهل الكل يتفق.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Wireframe = WHERE things go and what matters most.</li><li>No colours, no fonts.</li><li>Helps stakeholders agree.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>3.</em> The four principles of design (CRAP)</h3>
+    <div class="box vip"><span class="flag">VIP</span>
+      <div class="scroll"><table>
+        <tr><th>Principle</th><th>Purpose</th><th>Examples</th></tr>
+        <tr><td><b>C</b>ontrast</td><td>Show the <b>priority</b>; make the most important things <b>stand out</b>.</td><td>Big bold headings; accent colour on the "purchase" button</td></tr>
+        <tr><td><b>R</b>epetition</td><td>Repeat the same style so the design is <b>consistent</b> and users don't get lost.</td><td>Same heading colour, size and font on every page; matching bullet icons</td></tr>
+        <tr><td><b>A</b>lignment</td><td>Line elements up on a <b>common baseline</b> to give <b>order</b>.</td><td>Align left edges of text and images; one rule for centre or left alignment</td></tr>
+        <tr><td><b>P</b>roximity</td><td>Put <b>related</b> information <b>close together</b> so it looks like one group.</td><td>Product image, name and price together; spacing between items</td></tr>
+      </table></div></div>
+    <figure><img src="{{x-084-012}}" alt="CRAP design principles, bad versus good examples"><figcaption>From the textbook: CRAP Design Principles, bad vs good (p. 83).</figcaption></figure>
+    <div class="box tip"><span class="lab">Memory trick</span>Ask one question per principle: Does it <b>highlight</b>? → Contrast. <b>Unify</b>? → Repetition. <b>Order</b>? → Alignment. <b>Group</b>? → Proximity.
+      <br><b>Encryption</b> is <b>not</b> a design principle (that's Unit 2!).</div>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      مبادئ التصميم الأربعة <b>CRAP</b>: <b>التباين (Contrast)</b> عشان المهم يبان، <b>التكرار (Repetition)</b> نفس الشكل في كل مكان عشان يبقى فيه توحيد، <b>المحاذاة (Alignment)</b> العناصر تبقى على خط واحد ومنظمة، و<b>التقارب (Proximity)</b> الحاجات اللي ليها علاقة ببعض تبقى جنب بعض.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Contrast highlights, Repetition unifies, Alignment orders, Proximity groups.</li><li>Together they make a page clear at a glance.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>4.</em> User-Centered Design (UCD)</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>User-Centered Design (UCD)</b> = designing websites and services from the <b>user's perspective</b>, not the creator's convenience.
+      <br>It begins from "<b>what the user needs</b>" and "<b>in what situation</b> it will be used".
+      <br>A <b>persona</b> is one way to practise UCD.
+      <br>Goals: better <b>usability</b> and <b>accessibility</b>.</div>
+    <ul><li><b>Usability</b> = how <b>easily</b> users can use the site.</li>
+      <li><b>Accessibility</b> = usable by a <b>wide range of people</b> (e.g. an elderly patient with low vision).</li></ul>
+    <div class="box tip"><span class="lab">Trap in exams</span>UCD does <b>NOT</b> mean "what the developer finds easy", "visual design first" or "use the latest technology". It means <b>start from what the user needs</b>.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>UCD = the user is the centre of every decision.</li><li>Aims: usability + accessibility.</li></ul></div>
+  </section>
+
+  <details><summary>Quick self-check</summary>
+    <ol><li>A wireframe is a final design with colours. → <b>False</b> (no colour or decoration).</li>
+    <li>Big bold headings → <b>Contrast</b>. Product name, price and photo together → <b>Proximity</b>. Align left edges → <b>Alignment</b>. Same heading font on all pages → <b>Repetition</b>.</li>
+    <li>UCD's three-letter abbreviation → <b>UCD</b> (User-Centered Design).</li></ol></details>
+  <p class="more">See it on the web: <a href="https://www.nngroup.com/articles/persona/">Nielsen Norman Group: Personas</a> · <a href="https://ixdf.org/literature/topics/user-centered-design">IxDF: User-centered design</a></p>
+</article>
+
+<!-- ================= LESSON 4-3 ================= -->
+<article class="lesson" id="l43">
+  <div class="num">Lesson 4-3</div>
+  <h2>Methods for Evaluating Websites</h2>
+  <div class="goal"><b>Big idea</b>To know if a website works, use <b>numbers</b> (quantitative: <b>how much</b>) and <b>users' voices</b> (qualitative: <b>why</b>). Combining both gives the clearest picture.</div>
+
+  <section class="part">
+    <h3><em>1.</em> Qualitative and quantitative evaluation</h3>
+    <div class="box vip"><span class="flag">VIP</span>
+      <div class="scroll"><table>
+        <tr><th>Method</th><th>Purpose</th><th>Techniques</th></tr>
+        <tr><td><b>Qualitative</b> (the <b>why</b>)</td><td>Explore the <b>reasons</b> behind users' thinking and behaviour; things that <b>can't be expressed in numbers</b>.</td><td><b>Usability testing</b>: watch real users to find hard-to-use points.<br><b>Interviews</b>: hear users' needs and complaints directly.</td></tr>
+        <tr><td><b>Quantitative</b> (the <b>how much</b>)</td><td>Use <b>numerical data</b> (access counts, time) to judge the site <b>objectively and statistically</b>.</td><td><b>Web analytics</b>: PV count, time spent.<br><b>A/B testing</b>: compare two options to see which gives better results.</td></tr>
+      </table></div></div>
+    <figure>
+      <svg viewBox="0 0 760 200" role="img" aria-label="Qualitative shows why, quantitative shows how much">
+        <g text-anchor="middle">
+          <rect x="8" y="16" width="360" height="170" rx="16" fill="#7b2d8e"/>
+          <circle cx="78" cy="100" r="34" fill="#fff"/><text x="78" y="113" font-size="38" font-weight="700" fill="#7b2d8e">?</text>
+          <text x="240" y="70" fill="#fff" font-size="24" font-weight="700">Qualitative</text>
+          <text x="240" y="102" fill="#fff" font-size="18">WHY is it hard to use?</text>
+          <text x="240" y="134" fill="#fff" font-size="16">watch users · interview them</text>
+          <text x="240" y="160" fill="#fff" font-size="16">heuristic check by experts</text>
+          <rect x="392" y="16" width="360" height="170" rx="16" fill="#2443a8"/>
+          <g fill="#fff"><rect x="430" y="110" width="16" height="30"/><rect x="452" y="90" width="16" height="50"/><rect x="474" y="72" width="16" height="68"/></g>
+          <text x="620" y="70" fill="#fff" font-size="24" font-weight="700">Quantitative</text>
+          <text x="620" y="102" fill="#fff" font-size="18">HOW MUCH is it used?</text>
+          <text x="620" y="134" fill="#fff" font-size="16">web analytics: PV, bounce, CVR</text>
+          <text x="620" y="160" fill="#fff" font-size="16">A/B testing</text>
+        </g>
+      </svg>
+      <figcaption>Drawn for these notes: qualitative watches users; quantitative reads numbers.</figcaption>
+    </figure>
+    <div class="box tip"><span class="lab">Trap in exams</span><b>A/B testing</b> and <b>web analytics</b> are <b>quantitative</b>. <b>Usability testing</b> and <b>interviews</b> are <b>qualitative</b>.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Qualitative = the cause ("why is it hard to use?").</li><li>Quantitative = the trend ("how much is it used?").</li><li>Use both for an accurate evaluation.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>2.</em> Web analytics: PV, bounce rate, CVR</h3>
+    <p><b>Web analytics</b> = analyzing how a website is accessed <b>using numbers</b>. It is the <b>central method</b> of quantitative evaluation.</p>
+    <div class="box vip"><span class="flag">VIP</span>
+      <div class="scroll"><table>
+        <tr><th>Indicator</th><th>Meaning</th><th>What it tells you</th></tr>
+        <tr><td><b>PV</b> (Page View)</td><td>Total <b>number of times</b> a page was viewed.</td><td>How widely the site is seen (exposure).</td></tr>
+        <tr><td><b>Bounce rate</b></td><td><b>Proportion of visits</b> that ended after viewing <b>only the first page</b>.</td><td>Did the page match what users expected? Did it lead them further?</td></tr>
+        <tr><td><b>Conversion rate (CVR)</b></td><td><b>Proportion of visits</b> that achieved a <b>target action</b> (purchase, registration…).</td><td>How much the site helps <b>business results</b> (profits). Very important.</td></tr>
+      </table></div></div>
+    <figure>
+      <svg viewBox="0 0 760 210" role="img" aria-label="Example: 100 visits, 40 bounce, 5 convert">
+        <g text-anchor="middle">
+                    <rect x="40" y="30" width="200" height="120" rx="14" fill="#7b2d8e"/><text x="140" y="80" fill="#fff" font-size="34" font-weight="700">100</text><text x="140" y="112" fill="#fff" font-size="17">visits</text>
+          <rect x="280" y="30" width="200" height="120" rx="14" fill="#e0662a"/><text x="380" y="80" fill="#fff" font-size="34" font-weight="700">40</text><text x="380" y="112" fill="#fff" font-size="17">left after page 1</text>
+          <rect x="520" y="30" width="200" height="120" rx="14" fill="#1f8f4e"/><text x="620" y="80" fill="#fff" font-size="34" font-weight="700">5</text><text x="620" y="112" fill="#fff" font-size="17">bought something</text>
+          <text x="380" y="180" font-size="18" font-weight="700" fill="var(--ink)">Bounce rate = 40 ÷ 100 = 40%   ·   CVR = 5 ÷ 100 = 5%</text>
+        </g>
+      </svg>
+      <figcaption>Drawn for these notes: a made-up example to show that bounce rate and CVR are proportions (percentages), while PV is a count.</figcaption>
+    </figure>
+    <div class="box tip"><span class="lab">Memory trick</span><b>PV</b> = <b>P</b>ages <b>V</b>iewed (a count). <b>Bounce</b> = the ball hits page 1 and <b>bounces out</b>. <b>CVR</b> = visitors <b>C</b>on<b>V</b>e<b>R</b>ted into buyers.
+      <br>High PV + very low CVR = people <b>arrive but don't act</b> → use a qualitative method to find <b>why</b>.</div>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      <b>PV (مشاهدات الصفحة)</b>: عدد المرات اللي الصفحة اتشافت فيها. <b>معدل الارتداد (Bounce rate)</b>: نسبة الزيارات اللي خرجت بعد أول صفحة بس. <b>معدل التحويل (CVR)</b>: نسبة الزيارات اللي عملت الهدف المطلوب زي الشراء أو التسجيل، وده أهم مؤشر لأرباح الشركة. خلي بالك: PV عدد، والاتنين التانيين <b>نسبة</b>.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>PV = how many views.</li><li>Bounce rate = how many leave after page one.</li><li>CVR = how many reach the goal.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>3.</em> Heuristic evaluation</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Heuristic evaluation</b> = <b>experts</b> find problems in a website's <b>UI</b> (user interface) using <b>rules of thumb</b> (heuristics).
+      <br>It is a form of <b>qualitative</b> evaluation, used with usability testing to find the <b>causes</b> of usability problems.</div>
+    <p><b>Three major checks:</b></p>
+    <ol><li><b>Consistency</b>: are the design and operations the same across the site?</li>
+      <li><b>Error prevention</b>: is it hard for users to make mistakes?</li>
+      <li><b>Visibility of system status</b>: does the site show what is happening? (e.g. a "processing" indicator, input error messages)</li></ol>
+    <div class="box tip"><span class="lab">Trap in exams</span>In heuristic evaluation, <b>experts</b> check the site, <b>not</b> ordinary users (that is usability testing). Comparing <b>two patterns</b> with data is <b>A/B testing</b>, not heuristic evaluation.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Experts + rules of thumb = heuristic evaluation.</li><li>Checks: consistency, error prevention, visibility of system status.</li><li>Numbers show what happens; voices and experts show why.</li></ul></div>
+  </section>
+
+  <details><summary>Quick self-check</summary>
+    <ol><li>Qualitative evaluation uses numerical data. → <b>False</b> (that's quantitative).</li>
+    <li>The bounce rate is the proportion that achieved a target action. → <b>False</b> (that's CVR).</li>
+    <li>Watching users explore the site → <b>qualitative</b>. Counting page views → <b>quantitative</b>. Interviewing users → <b>qualitative</b>.</li></ol></details>
+  <p class="more">See it on the web: <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Nielsen Norman Group: 10 usability heuristics</a></p>
+</article>
+
+<!-- ================= LESSON 4-4 ================= -->
+<article class="lesson" id="l44">
+  <div class="num">Lesson 4-4</div>
+  <h2>The Iterative Improvement Process for Websites</h2>
+  <div class="goal"><b>Big idea</b>A website is <b>never truly finished</b>. Teams improve it in <b>loops</b>: <b>PDCA</b> for continuous improvement, <b>design thinking</b> to find problems from the user's side, and <b>A/B testing</b> to settle one change with real data.</div>
+
+  <section class="part">
+    <h3><em>1.</em> The PDCA cycle</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>PDCA cycle</b> = repeating four steps to keep improving: <b>Plan → Do → Check → Act</b>. Used in business and quality management too, not just websites.
+      <div class="scroll"><table>
+        <tr><th>Step</th><th>Meaning</th><th>Website example</th></tr>
+        <tr><td><b>Plan</b></td><td>Set <b>goals</b> and make a plan</td><td>Goal: "reduce bounce rate by 10%"; plan a homepage redesign</td></tr>
+        <tr><td><b>Do</b></td><td><b>Carry out</b> the plan</td><td>Change the homepage design</td></tr>
+        <tr><td><b>Check</b></td><td><b>Measure</b> results; did we reach the goal?</td><td>Measure the bounce rate after the change</td></tr>
+        <tr><td><b>Act</b></td><td>Decide the <b>next</b> improvement</td><td>Good enough → continue; if not → try headings or image placement</td></tr>
+      </table></div>
+      The point: <b>not</b> to finish in one round, but to <b>improve gradually by repeating</b>.</div>
+    <figure><img src="{{x-098-026}}" alt="PDCA cycle: Plan, Do, Check, Act around continuous improvement"><figcaption>From the textbook: PDCA Cycle, a continuous improvement loop (p. 97).</figcaption></figure>
+    <div class="box tip"><span class="lab">Trap in exams</span>"Measure the bounce rate after the change" = <b>Check</b> (not Act). The PDCA cycle is <b>not</b> complete after one round.</div>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      <b>دورة PDCA</b>: <b>خطّط (Plan)</b> حط هدف زي "نقلل الارتداد 10%"، <b>نفّذ (Do)</b> غيّر التصميم، <b>افحص (Check)</b> قيس النتيجة، <b>تصرّف (Act)</b> قرّر الخطوة الجاية. وبعدين نعيد تاني وتالت. الفكرة إننا نتحسن شوية بشوية، مش نعمل موقع كامل من أول مرة.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Plan → Do → Check → Act → repeat.</li><li>Check is where you find out if the change worked.</li><li>Small repeated improvements beat one "perfect" launch.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>2.</em> Design thinking</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>Design thinking</b> = a way of thinking to <b>discover problems</b> and <b>generate solutions</b> from the <b>user's perspective</b>. Five steps:
+      <ol><li><b>Empathize</b>: put yourself in the user's place; understand their challenges and needs.</li>
+        <li><b>Define</b>: from what you learned, state the <b>problem</b> clearly.</li>
+        <li><b>Ideate</b>: generate <b>many ideas</b> to solve it.</li>
+        <li><b>Prototype</b>: <b>quickly</b> build a testable draft.</li>
+        <li><b>Test</b>: let users try it and give <b>feedback</b>.</li></ol>
+      After testing you may go <b>back</b> to Empathize or Define. It moves <b>back and forth, not one-way</b>.</div>
+    <figure>
+      <svg viewBox="0 0 760 190" role="img" aria-label="Five steps of design thinking with a loop back">
+        <defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+        <g text-anchor="middle" font-weight="700" font-size="17" fill="#fff">
+          <rect x="8" y="30" width="128" height="64" rx="32" fill="#7b2d8e"/><text x="72" y="68">Empathize</text>
+          <rect x="164" y="30" width="128" height="64" rx="32" fill="#9a3f6b"/><text x="228" y="68">Define</text>
+          <rect x="320" y="30" width="128" height="64" rx="32" fill="#e0662a"/><text x="384" y="68">Ideate</text>
+          <rect x="476" y="30" width="128" height="64" rx="32" fill="#2443a8"/><text x="540" y="68">Prototype</text>
+          <rect x="632" y="30" width="120" height="64" rx="32" fill="#1f8f4e"/><text x="692" y="68">Test</text>
+        </g>
+        <path d="M138 62h22" stroke="var(--ink)" stroke-width="4" marker-end="url(#m4)"/><path d="M294 62h22" stroke="var(--ink)" stroke-width="4" marker-end="url(#m4)"/><path d="M450 62h22" stroke="var(--ink)" stroke-width="4" marker-end="url(#m4)"/><path d="M606 62h22" stroke="var(--ink)" stroke-width="4" marker-end="url(#m4)"/>
+        <path d="M692 98V150H72V100" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#m4)"/>
+        <text x="380" y="176" text-anchor="middle" font-size="16" fill="var(--ink)">Test results can send you back to Empathize or Define</text>
+      </svg>
+      <figcaption>Drawn for these notes: the five steps, with the way back.</figcaption>
+    </figure>
+    <div class="box tip"><span class="lab">Memory trick</span>"<b>E</b>very <b>D</b>esigner <b>I</b>magines, <b>P</b>rototypes, <b>T</b>ests" → <b>E-D-I-P-T</b>.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>Design thinking = user's point of view.</li><li>Empathize, Define, Ideate, Prototype, Test.</li><li>You can loop back; it is not a straight line.</li></ul></div>
+  </section>
+
+  <section class="part">
+    <h3><em>3.</em> A/B testing</h3>
+    <div class="box vip"><span class="flag">VIP</span><b>A/B testing</b> = prepare <b>two patterns</b> (A and B), show each to <b>real users</b>, and look at the <b>data</b> to see which works better.
+      <br>Example: a <b>red</b> purchase button (A) vs a <b>blue</b> one (B). Which is clicked more?
+      <p><b>Two key rules:</b></p>
+      <ol><li>Change <b>only one element</b> at a time. (If you change several, you can't tell which one made the difference.)</li>
+        <li>Decide only after collecting <b>enough data</b>.</li></ol></div>
+    <figure>
+      <svg viewBox="0 0 760 200" role="img" aria-label="A/B test: red button versus blue button">
+        <g text-anchor="middle">
+          <rect x="60" y="16" width="260" height="168" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>
+          <text x="190" y="48" font-size="22" font-weight="700" fill="var(--ink)">Option A</text>
+          <rect x="90" y="64" width="200" height="12" rx="4" fill="#bbb"/><rect x="90" y="84" width="150" height="12" rx="4" fill="#bbb"/>
+          <rect x="120" y="112" width="140" height="44" rx="10" fill="#d62828"/><text x="190" y="141" fill="#fff" font-size="18" font-weight="700">Buy</text>
+          <rect x="440" y="16" width="260" height="168" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>
+          <text x="570" y="48" font-size="22" font-weight="700" fill="var(--ink)">Option B</text>
+          <rect x="470" y="64" width="200" height="12" rx="4" fill="#bbb"/><rect x="470" y="84" width="150" height="12" rx="4" fill="#bbb"/>
+          <rect x="500" y="112" width="140" height="44" rx="10" fill="#2443a8"/><text x="570" y="141" fill="#fff" font-size="18" font-weight="700">Buy</text>
+          <text x="380" y="106" font-size="26" font-weight="700" fill="var(--ink)">vs</text>
+        </g>
+      </svg>
+      <figcaption>Drawn for these notes: only the button colour changes; everything else stays the same.</figcaption>
+    </figure>
+    <div class="box ar" dir="rtl" lang="ar"><span class="lab">ملاحظة بالعربي</span>
+      <b>التفكير التصميمي (Design thinking)</b> بيبدأ من المستخدم في 5 خطوات: تعاطف، حدّد المشكلة، اطلع بأفكار كتير، اعمل نموذج سريع، واختبره مع الناس، وممكن ترجع لورا. و<b>اختبار A/B</b> يعني تعمل نسختين (زي زرار أحمر وزرار أزرق) وتشوف بالأرقام مين أحسن، بشرط تغيّر <b>حاجة واحدة بس</b> وتستنى لحد ما يبقى عندك بيانات كفاية.</div>
+    <div class="box sum"><span class="lab">Conclusion</span><ul><li>A/B test = two versions, real users, real data.</li><li>Change one thing only.</li><li>Wait for enough data before deciding.</li></ul></div>
+  </section>
+
+  <details><summary>Quick self-check</summary>
+    <ol><li>Design thinking solves problems from the developer's perspective. → <b>False</b> (user's perspective).</li>
+    <li>In A/B testing, change several elements at once. → <b>Wrong</b> (one element only).</li>
+    <li>Set the goal "reduce bounce rate by 10%" → <b>Plan</b>. Change the homepage → <b>Do</b>. Measure the bounce rate → <b>Check</b>. Consider another measure → <b>Act</b>.</li></ol></details>
+  <p class="more">See it on the web: <a href="https://asq.org/quality-resources/pdca-cycle">ASQ: What is the PDCA cycle?</a> · <a href="https://ixdf.org/literature/topics/design-thinking">IxDF: Design thinking</a></p>
+</article>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="lesson gloss" id="glossary">
+  <h2>Unit 4 words and their meaning</h2>
+  <p>Key terms in English, a simple meaning, and the Arabic word.</p>
+  <div class="scroll"><table>
+    <tr><th>Term</th><th>Simple meaning</th><th style="text-align:right">بالعربي</th></tr>
+    {{GLOSS}}
+  </table></div>
+</section>
+
+<footer class="part">Study notes made from <i>Programming and Artificial Intelligence, 2nd Year, Part One</i> (Ministry of Education and Technical Education, Egypt), Unit 4. Grey diagrams are from the textbook; colour drawings were made for these notes.</footer>
+</main>

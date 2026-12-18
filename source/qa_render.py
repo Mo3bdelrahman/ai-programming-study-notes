@@ -1,7 +1,8 @@
-"""Render the bilingual Q&A pages (unit2-qa.html, unit3-qa.html)."""
+"""Render the bilingual Q&A pages (unit2-qa.html, unit3-qa.html, unit4-qa.html)."""
 import os
 from qa_u2 import UNIT2
 from qa_u3 import UNIT3
+from qa_u4 import UNIT4
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;600'
@@ -16,6 +17,10 @@ UNITS = [
          title='Unit 3 Q&amp;A: Web Applications', h1='Web Applications: Questions &amp; Answers',
          ar='الوحدة الثالثة: تطبيقات الويب · أسئلة وأجوبة', kicker='Unit 3 · Book pages 55–74',
          notes='unit3-web-applications-notes.html'),
+    dict(out='unit4-qa.html', data=UNIT4, colour='#7b2d8e', ink='light-dark(#7b2d8e,#d9a3ea)',
+         title='Unit 4 Q&amp;A: Web and Media Design', h1='Web and Media Design: Questions &amp; Answers',
+         ar='الوحدة الرابعة: تصميم الويب والوسائط · أسئلة وأجوبة', kicker='Unit 4 · Book pages 75–101',
+         notes='unit4-web-media-design-notes.html'),
 ]
 
 SCRIPT = """<script>
